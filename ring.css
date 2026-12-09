@@ -17,9 +17,14 @@
 .cal-note{margin-top:10px;font-size:.85rem;color:#8a7470;font-style:italic}
 
 /* ---------- Nhẫn bay ---------- */
-.fly-ring{position:fixed;left:0;top:0;width:58px;height:64px;z-index:35;pointer-events:none;opacity:0;transition:opacity .4s;will-change:transform;
+.fly-ring{position:fixed;left:0;top:0;width:66px;height:72px;z-index:35;pointer-events:none;opacity:0;transition:opacity .4s;will-change:transform;
   filter:drop-shadow(0 6px 10px rgba(61,10,22,.35))}
 .fly-ring svg{width:100%;height:100%;display:block}
 .fly-ring .spark{position:absolute;left:50%;top:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.9);animation:ringSpark 1.6s ease-in-out infinite}
 @keyframes ringSpark{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
-@media (max-width:600px){.fly-ring{width:46px;height:51px}}
+@media (max-width:600px){.fly-ring{width:54px;height:59px}}
+.fly-ring .twinkle{transform-box:fill-box;transform-origin:center;animation:ringTw 1.8s ease-in-out infinite}
+@keyframes ringTw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.fly-ring .gem{animation:gemShine 2.6s ease-in-out infinite}
+@keyframes gemShine{50%{filter:brightness(1.25)}}
+.fly-ring .spark{display:none}

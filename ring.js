@@ -34,23 +34,33 @@
   const ring = document.createElement('div');
   ring.className = 'fly-ring';
   ring.setAttribute('aria-hidden', 'true');
-  ring.innerHTML = `<svg viewBox="-30 -36 60 66">
+  ring.innerHTML = `<svg viewBox="-40 -52 80 88">
       <defs>
-        <linearGradient id="rgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".45" stop-color="#d4a548"/><stop offset=".75" stop-color="#fff6d8"/><stop offset="1" stop-color="#a8792a"/></linearGradient>
-        <linearGradient id="rgGem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#d6f0ff"/><stop offset="1" stop-color="#9fc7e6"/></linearGradient>
+        <linearGradient id="rgGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8792a"/><stop offset=".25" stop-color="#f7e3a8"/><stop offset=".5" stop-color="#d4a548"/><stop offset=".72" stop-color="#fff6d8"/><stop offset="1" stop-color="#b8862f"/></linearGradient>
+        <linearGradient id="rgBack" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5418"/><stop offset=".5" stop-color="#b8862f"/><stop offset="1" stop-color="#7a5418"/></linearGradient>
+        <linearGradient id="rgCrown" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e6f6ff"/><stop offset="1" stop-color="#b9dcf2"/></linearGradient>
+        <linearGradient id="rgPav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f0ff"/><stop offset="1" stop-color="#8fbfe0"/></linearGradient>
       </defs>
-      <ellipse cx="0" cy="8" rx="20" ry="17" fill="none" stroke="url(#rgGold)" stroke-width="5.5"/>
-      <ellipse cx="0" cy="8" rx="20" ry="17" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="10 40"/>
-      <path d="M-7 -12L7 -12L4 -6H-4Z" fill="url(#rgGold)"/>
-      <path d="M0 -30L9 -20L0 -9L-9 -20Z" fill="url(#rgGem)" stroke="#fff" stroke-width=".8"/>
-      <path d="M-9 -20H9M0 -30L-3 -20L0 -9L3 -20Z" stroke="#fff" stroke-opacity=".7" stroke-width=".6" fill="none"/>
+      <path d="M-24 14A24 19 0 0 1 24 14" fill="none" stroke="url(#rgBack)" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M-24 14A24 19 0 0 0 24 14" fill="none" stroke="url(#rgGold)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-17 25A24 19 0 0 0 9 32" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M-9 -4L9 -4L6 2H-6Z" fill="url(#rgGold)" stroke="#a8792a" stroke-width=".6"/>
+      <path d="M-11 -14L-8 -3M11 -14L8 -3M-3 -17L-2 -4M3 -17L2 -4" stroke="#d4a548" stroke-width="1.6" stroke-linecap="round"/>
+      <g class="gem">
+        <path d="M-14 -20L-8 -27H8L14 -20Z" fill="url(#rgCrown)"/>
+        <path d="M-14 -20H14L0 -3Z" fill="url(#rgPav)"/>
+        <path d="M-8 -27L-4 -20L0 -27L4 -20L8 -27M-14 -20L-4 -20L0 -3L4 -20L14 -20M-4 -20L-7 -11M4 -20L7 -11" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width=".7"/>
+        <path d="M-8 -27L-4 -20L0 -27Z" fill="#fff" opacity=".7"/>
+        <path d="M0 -3L-4 -20L-7 -11Z" fill="#7fb2d8" opacity=".45"/>
+      </g>
+      <g class="twinkle"><path d="M15 -36l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z" fill="#fff"/></g>
     </svg><i class="spark"></i>`;
   document.body.appendChild(ring);
 
   /* ---------- 3. Các điểm dừng ---------- */
   // type: 'sit' = đậu tại chỗ, 'orbit' = bay vòng quanh rồi khoanh tròn
   const stops = [
-    { el: () => $('.hero .xi-badge'), type: 'sit', dy: -46 },
+    { el: () => $('.hero .xi-badge'), type: 'sit', dy: -62 },
     ...marked.map(d => ({ el: () => $(`.cal-d[data-day="${d}"]`), type: 'orbit', mark: () => $(`.cal-d[data-day="${d}"] .cal-mark path`) })),
     { el: () => $('#events .map-card'), type: 'sit', dy: -10 },
     { el: () => $('.footer .huge'), type: 'sit', dy: -58 }
@@ -71,14 +81,15 @@
     const opening = $('#opening'), lb = $('#lightbox');
     const hidden = (opening && !opening.classList.contains('gone')) || (lb && !lb.hidden);
     const pts = stops.map(s => { const el = s.el(); return el ? { s, el, ...center(el) } : null; }).filter(Boolean);
+    pts.forEach(P => { if (P.s.type === 'orbit') P.docY -= innerHeight * .3; P.h = P.s.type === 'orbit' ? innerHeight * .075 : innerHeight * HOLD; });
     if (hidden || pts.length < 2) { ring.style.opacity = 0; return; }
 
     const vh = innerHeight, focus = scrollY + vh * .5, hold = vh * HOLD;
     // các điểm cùng hàng (27 & 28) được giãn ra theo thanh cuộn để nhẫn khoanh lần lượt
-    for (let k = 1; k < pts.length; k++) pts[k].docY = Math.max(pts[k].docY, pts[k - 1].docY + hold * 2.4);
+    for (let k = 1; k < pts.length; k++) pts[k].docY = Math.max(pts[k].docY, pts[k - 1].docY + pts[k - 1].h + pts[k].h + vh * .01);
     // cuộn nhanh qua lịch: vẫn khoanh trọn những ngày đã đi qua
     pts.forEach(P => {
-      if (P.s.type !== 'orbit' || focus < P.docY + hold) return;
+      if (P.s.type !== 'orbit' || focus < P.docY + P.h) return;
       const path = P.s.mark && P.s.mark();
       if (path && (drawn.get(path) || 0) < 1) { drawn.set(path, 1); path.style.strokeDashoffset = 0; path.closest('.cal-d').classList.add('done'); }
     });
@@ -89,14 +100,14 @@
     else {
       let i = 0; while (i < pts.length - 1 && pts[i + 1].docY < focus) i++;
       const A = pts[i], B = pts[i + 1];
-      const near = Math.abs(focus - A.docY) < hold ? A : Math.abs(focus - B.docY) < hold ? B : null;
+      const near = Math.abs(focus - A.docY) < A.h ? A : Math.abs(focus - B.docY) < B.h ? B : null;
       if (near) {
         // đang dừng tại một điểm
-        const q = clamp((focus - (near.docY - hold)) / (2 * hold));
+        const q = clamp((focus - (near.docY - near.h)) / (2 * near.h));
         if (near.s.type === 'orbit') {
           const r = near.w * .62, a = -Math.PI / 2 + io(q) * Math.PI * 2;
           x = near.x + Math.cos(a) * r; y = near.y + Math.sin(a) * r;
-          rot = io(q) * 360; scale = .62;
+          rot = Math.sin(io(q) * Math.PI * 2) * 14; scale = .62;
           const path = near.s.mark && near.s.mark();
           if (path) {
             const p = Math.max(drawn.get(path) || 0, io(q));
@@ -106,13 +117,13 @@
         } else { x = near.x; y = near.y + (near.s.dy || 0); }
       } else {
         // bay giữa hai điểm, theo đường vòng cung, vừa bay vừa xoay
-        const aY = A.docY + hold, bY = B.docY - hold;
+        const aY = A.docY + A.h, bY = B.docY - B.h;
         const p = io(clamp((focus - aY) / Math.max(1, bY - aY)));
         const ax = A.x, ay = A.y + (A.s.type === 'orbit' ? -A.w * .62 : (A.s.dy || 0));
         const bx = B.x, by = B.y + (B.s.type === 'orbit' ? -B.w * .62 : (B.s.dy || 0));
         const arc = Math.sin(Math.PI * p) * Math.min(140, innerWidth * .28) * (i % 2 ? -1 : 1);
         x = ax + (bx - ax) * p + arc; y = ay + (by - ay) * p;
-        rot = p * 540; scale = A.s.type === 'orbit' || B.s.type === 'orbit' ? 1 - .38 * (B.s.type === 'orbit' ? p : 1 - p) : 1;
+        rot = Math.sin(p * Math.PI * 2) * 22 * (i % 2 ? -1 : 1); scale = A.s.type === 'orbit' || B.s.type === 'orbit' ? 1 - .38 * (B.s.type === 'orbit' ? p : 1 - p) : 1;
       }
     }
     ring.style.opacity = 1;
