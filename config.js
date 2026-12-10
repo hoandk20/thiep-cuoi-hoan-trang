@@ -19,7 +19,7 @@ window.WEDDING = {
   },
 
   // Bộ đếm ngược đếm tới thời điểm này (giờ Việt Nam)
-  countdownTo: "2026-12-27T11:00:00+07:00",
+  countdownTo: "2026-12-27T16:00:00+07:00",
   dateText: "27 & 28 . 12 . 2026",
 
   // Hai ngày cưới (hiện ở phần "Lời mời")
@@ -43,8 +43,8 @@ window.WEDDING = {
       address: "Tư gia nhà trai",
       map: "https://maps.app.goo.gl/q8WVG9ErECqNRzEM6",
       schedule: [
-        { day: "Chủ Nhật", date: "27/12", time: "11:00", title: "Tiệc Mừng Thành Hôn" },
-        { day: "Thứ Hai", date: "28/12", time: "10:00", title: "Lễ Thành Hôn" }
+        { day: "Chủ Nhật", date: "27/12", time: "16:00", title: "Tiệc Mừng Thành Hôn" },
+        { day: "Thứ Hai", date: "28/12", time: "13:30", title: "Lễ Thành Hôn" }
       ]
     },
     {
@@ -52,8 +52,8 @@ window.WEDDING = {
       address: "Tư gia nhà gái",
       map: "https://maps.app.goo.gl/mYDa8UV86XMmxG7z8",
       schedule: [
-        { day: "Chủ Nhật", date: "27/12", time: "11:00", title: "Tiệc Mừng Vu Quy" },
-        { day: "Thứ Hai", date: "28/12", time: "08:00", title: "Lễ Vu Quy" }
+        { day: "Chủ Nhật", date: "27/12", time: "16:00", title: "Tiệc Mừng Vu Quy" },
+        { day: "Thứ Hai", date: "28/12", time: "13:30", title: "Lễ Vu Quy" }
       ]
     }
   ],

@@ -39,6 +39,7 @@
         <linearGradient id="rgGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8792a"/><stop offset=".25" stop-color="#f7e3a8"/><stop offset=".5" stop-color="#d4a548"/><stop offset=".72" stop-color="#fff6d8"/><stop offset="1" stop-color="#b8862f"/></linearGradient>
         <linearGradient id="rgBack" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5418"/><stop offset=".5" stop-color="#b8862f"/><stop offset="1" stop-color="#7a5418"/></linearGradient>
         <linearGradient id="rgCrown" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e6f6ff"/><stop offset="1" stop-color="#b9dcf2"/></linearGradient>
+        <radialGradient id="rgHalo"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="#e8f6ff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
         <linearGradient id="rgPav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f0ff"/><stop offset="1" stop-color="#8fbfe0"/></linearGradient>
       </defs>
       <path d="M-24 14A24 19 0 0 1 24 14" fill="none" stroke="url(#rgBack)" stroke-width="5.5" stroke-linecap="round"/>
@@ -46,6 +47,7 @@
       <path d="M-17 25A24 19 0 0 0 9 32" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
       <path d="M-9 -4L9 -4L6 2H-6Z" fill="url(#rgGold)" stroke="#a8792a" stroke-width=".6"/>
       <path d="M-11 -14L-8 -3M11 -14L8 -3M-3 -17L-2 -4M3 -17L2 -4" stroke="#d4a548" stroke-width="1.6" stroke-linecap="round"/>
+      <circle class="halo" cx="0" cy="-15" r="17" fill="url(#rgHalo)"/>
       <g class="gem">
         <path d="M-14 -20L-8 -27H8L14 -20Z" fill="url(#rgCrown)"/>
         <path d="M-14 -20H14L0 -3Z" fill="url(#rgPav)"/>
@@ -53,7 +55,11 @@
         <path d="M-8 -27L-4 -20L0 -27Z" fill="#fff" opacity=".7"/>
         <path d="M0 -3L-4 -20L-7 -11Z" fill="#7fb2d8" opacity=".45"/>
       </g>
-      <g class="twinkle"><path d="M15 -36l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z" fill="#fff"/></g>
+      <path class="sweep" pathLength="1" d="M-24 14A24 19 0 0 0 24 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      <g class="tw tw1" transform="translate(15 -33)"><path d="M0 -6.5l1.6 4.9 4.9 1.6-4.9 1.6-1.6 4.9-1.6-4.9-4.9-1.6 4.9-1.6z" fill="#fff"/></g>
+      <g class="tw tw2" transform="translate(-16 -26) scale(.7)"><path d="M0 -6.5l1.6 4.9 4.9 1.6-4.9 1.6-1.6 4.9-1.6-4.9-4.9-1.6 4.9-1.6z" fill="#fff"/></g>
+      <g class="tw tw3" transform="translate(4 -40) scale(.55)"><path d="M0 -6.5l1.6 4.9 4.9 1.6-4.9 1.6-1.6 4.9-1.6-4.9-4.9-1.6 4.9-1.6z" fill="#fff"/></g>
+      <g class="tw tw4" transform="translate(22 6) scale(.5)"><path d="M0 -6.5l1.6 4.9 4.9 1.6-4.9 1.6-1.6 4.9-1.6-4.9-4.9-1.6 4.9-1.6z" fill="#fff"/></g>
     </svg><i class="spark"></i>`;
   document.body.appendChild(ring);
 
