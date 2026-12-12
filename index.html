@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=98">
+  <link rel="stylesheet" href="style.css?v=99">
   <link rel="stylesheet" href="ring.css?v=10">
 </head>
 <body class="locked">
@@ -555,8 +555,12 @@
     <section id="gift" class="section gift">
       <h2 class="section-title reveal">Hộp Mừng Cưới</h2>
       <p class="sub reveal">Cảm ơn tấm lòng của bạn dành cho chúng mình 💝</p>
-      <div class="gift-grid" id="giftGrid"></div>
+      <div class="gift-boxes" id="giftGrid"></div>
     </section>
+    <!-- popup mã QR mừng cưới -->
+    <div class="qr-pop" id="qrPop" role="dialog" aria-modal="true" aria-label="Mã QR mừng cưới" hidden>
+      <div class="gift-card qr-card"><button class="qr-close" type="button" aria-label="Đóng">✕</button><div class="qr-body"></div></div>
+    </div>
   </main>
 
   <footer class="footer">
@@ -581,8 +585,8 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="config.js?v=71"></script>
-  <script src="script.js?v=88"></script>
+  <script src="config.js?v=72"></script>
+  <script src="script.js?v=89"></script>
   <script src="ring.js?v=15"></script>
 </body>
 </html>

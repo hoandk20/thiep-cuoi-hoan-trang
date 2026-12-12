@@ -88,8 +88,8 @@ window.WEDDING = {
 
   // Hộp mừng cưới (sửa số tài khoản, thay ảnh QR trong /images)
   gifts: [
-    { who: "Mừng cưới Chú rể", bank: "TPBank", account: "2663 0102 000", holder: "KIEU DINH HOAN", qr: "images/qr-groom.png" },
-    { who: "Mừng cưới Cô dâu", bank: "Techcombank", account: "1509 2533 33", holder: "TU NU THU TRANG", qr: "images/qr-bride.png" }
+    { side: "Nhà Trai", who: "Mừng cưới Chú rể", bank: "TPBank", account: "2663 0102 000", holder: "KIEU DINH HOAN", qr: "images/qr-groom.png" },
+    { side: "Nhà Gái", who: "Mừng cưới Cô dâu", bank: "Techcombank", account: "1509 2533 33", holder: "TU NU THU TRANG", qr: "images/qr-bride.png" }
   ],
 
   // Nhạc nền: file trong thư mục /music. Tên file nên viết không dấu, không khoảng trắng.

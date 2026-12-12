@@ -208,20 +208,63 @@
   lb.addEventListener('touchstart', e => (tx = e.touches[0].clientX), { passive: true });
   lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); });
 
-  /* ---- Gifts ---- */
-  $('#giftGrid').innerHTML = W.gifts.map(g => `
-    <div class="gift-card reveal">
-      <h3>${esc(g.who)}</h3>
-      <img loading="lazy" src="${esc(url(g.qr))}" alt="QR ${esc(g.who)}">
+  /* ---- Hòm mừng cưới: trái nhà trai, phải nhà gái → bấm mở popup QR ---- */
+  const boxSvg = i => `<svg class="gb-svg" viewBox="0 0 160 150" aria-hidden="true">
+      <defs>
+        <linearGradient id="gbRed${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3203c"/><stop offset="1" stop-color="#6e1222"/></linearGradient>
+        <linearGradient id="gbGold${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8792a"/><stop offset=".35" stop-color="#f7e3a8"/><stop offset=".6" stop-color="#d4a548"/><stop offset="1" stop-color="#a8792a"/></linearGradient>
+      </defs>
+      <ellipse cx="80" cy="142" rx="62" ry="6" fill="rgba(90,20,30,.18)"/>
+      <g class="gb-body">
+        <rect x="22" y="62" width="116" height="76" rx="6" fill="url(#gbRed${i})" stroke="#5a0e1c" stroke-width="1.2"/>
+        <rect x="30" y="70" width="100" height="60" rx="3" fill="none" stroke="url(#gbGold${i})" stroke-width="1.6"/>
+        <path d="M30 78H38V70M122 70V78H130M30 122H38V130M122 130V122H130" fill="none" stroke="url(#gbGold${i})" stroke-width="1.6"/>
+        <circle cx="80" cy="100" r="19" fill="url(#gbGold${i})"/>
+        <text x="80" y="108" text-anchor="middle" font-size="22" font-family="serif" fill="#7a1c30">囍</text>
+        <rect x="18" y="132" width="124" height="7" rx="2" fill="url(#gbGold${i})"/>
+      </g>
+      <g class="gb-lid">
+        <rect x="16" y="44" width="128" height="20" rx="5" fill="url(#gbRed${i})" stroke="#5a0e1c" stroke-width="1.2"/>
+        <rect x="16" y="58" width="128" height="6" rx="2" fill="url(#gbGold${i})"/>
+        <rect x="56" y="49" width="48" height="5" rx="2.5" fill="#3d0a16"/>
+        <path d="M70 44C64 30 50 30 52 38C54 44 66 44 80 44C94 44 106 44 108 38C110 30 96 30 90 44" fill="url(#gbGold${i})" stroke="#a8792a" stroke-width=".8"/>
+        <circle cx="80" cy="42" r="5" fill="url(#gbGold${i})" stroke="#a8792a" stroke-width=".8"/>
+      </g>
+      <g class="gb-heart"><path d="M80 34C74 29 70 26 70 22C70 19 72.5 17 75 17C77 17 78.5 18 80 20C81.5 18 83 17 85 17C87.5 17 90 19 90 22C90 26 86 29 80 34Z" fill="#c8102e"/></g>
+    </svg>`;
+  $('#giftGrid').innerHTML = W.gifts.map((g, i) => `
+    <button type="button" class="gift-box reveal ${i ? 'from-right' : 'from-left'}" data-i="${i}" aria-label="Mở mã QR ${esc(g.side || g.who)}">
+      ${boxSvg(i)}
+      <span class="gb-side">${esc(g.side || g.who)}</span>
+      <span class="gb-hint">Chạm để mở</span>
+    </button>`).join('');
+  const qrPop = $('#qrPop'), qrBody = $('.qr-body', qrPop);
+  function openQr(i) {
+    const g = W.gifts[i];
+    qrBody.innerHTML = `<h3>${esc(g.who)}</h3>
+      <img src="${esc(url(g.qr))}" alt="QR ${esc(g.who)}">
       <p>${esc(g.bank)}</p>
       <p class="acc">${esc(g.account)}</p>
       <p>${esc(g.holder)}</p>
-      <button class="copy-btn" data-acc="${esc(g.account)}">Sao chép số tài khoản</button>
-    </div>`).join('');
+      <button class="copy-btn" data-acc="${esc(g.account)}">Sao chép số tài khoản</button>`;
+    qrPop.hidden = false; lockScroll(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => qrPop.classList.add('show')));
+  }
+  function closeQr() {
+    if (qrPop.hidden) return;
+    qrPop.classList.remove('show'); lockScroll(false);
+    setTimeout(() => (qrPop.hidden = true), 400);
+  }
   $('#giftGrid').addEventListener('click', e => {
+    const b = e.target.closest('.gift-box'); if (!b) return;
+    b.classList.add('opening'); setTimeout(() => { b.classList.remove('opening'); openQr(+b.dataset.i); }, 450);
+  });
+  qrPop.addEventListener('click', e => {
+    if (e.target === qrPop || e.target.closest('.qr-close')) return closeQr();
     const b = e.target.closest('.copy-btn'); if (!b) return;
     navigator.clipboard?.writeText(b.dataset.acc.replace(/\s/g, '')).then(() => toast('Đã sao chép số tài khoản 💝'), () => toast(b.dataset.acc));
   });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeQr(); });
 
   const toastEl = $('#toast');
   function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('show'), 2600); }
@@ -627,7 +670,7 @@
   function burstAt(cx, cy, n, pal, speed = 1) { explode(cx * dpr, cy * dpr, n, pal, speed); }
   window.__burst = (x, y) => burstAt(x, y, 36, pals[1], .7);
 
-  const qrImgs = $$('.gift-card img');
+  const qrImgs = [];   // mã QR nằm trong popup, đè lên lớp hiệu ứng nên không bị cánh hoa che
   function loop() {
     ctx.clearRect(0, 0, w, h);
     for (const p of petals) {
