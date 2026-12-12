@@ -9,7 +9,7 @@
   background:radial-gradient(circle at 50% 0,#9b2a40,#6a1527 75%);overflow:hidden}
 .cal-head::before,.cal-head::after{content:"";position:absolute;top:12px;width:14px;height:14px;border-radius:50%;background:#3d0a16;box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
 .cal-head::before{left:calc(27% - 7px)}.cal-head::after{right:calc(27% - 7px)}
-.cal-title{font-family:'Great Vibes',cursive;font-size:clamp(2.6rem,11vw,3.2rem);line-height:1;color:#f7e3a8;margin:6px 0 2px;
+.cal-title{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,7vw,2.1rem);letter-spacing:.04em;line-height:1;color:#f7e3a8;margin:6px 0 2px;
   text-shadow:0 2px 10px rgba(0,0,0,.25)}
 .cal-year{font-family:'Playfair Display',serif;letter-spacing:.3em;font-size:.8rem;text-transform:uppercase;color:rgba(247,227,168,.85)}
 .cal-body{padding:16px 16px 20px;border-top:2px dashed rgba(212,165,72,.45);position:relative}
@@ -21,7 +21,7 @@
 .cal-lu{position:absolute;left:0;right:0;bottom:12%;font-family:'Be Vietnam Pro',sans-serif;font-size:.48rem;line-height:1;letter-spacing:.02em;color:#a8792a;white-space:nowrap;z-index:1}
 .cal-note{margin-top:14px;font-family:'Playfair Display',serif;font-size:.95rem;color:#5a4a42}
 .cal-note b{color:#7a1c30;font-size:1.15em}
-.cal-note2{font-family:'Great Vibes',cursive;font-size:1.5rem;color:#a8792a;line-height:1.1;margin-top:2px}
+.cal-note2{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:#a8792a;line-height:1.1;margin-top:2px}
 /* vành vàng ôm các ngày cưới */
 .cal-band{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:2}
 .cal-band path{fill:none;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round}
