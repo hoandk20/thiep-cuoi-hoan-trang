@@ -570,3 +570,7 @@ body:has(#opening:not(.kiss):not(.open):not(.gone)) #fx{opacity:0}
 /* kết thúc hoạt cảnh: mờ dần thẳng vào trang, không mở cổng đỏ / bắn pháo hoa */
 #opening.open{opacity:0;background:transparent;transition:opacity 1s ease,visibility 0s 1s}
 #opening.open .door{display:none}
+
+/* tên khách trong lá thư: bỏ highlight, phóng to – thu nhỏ nhẹ nhàng */
+.letter-paper .guest-mark,.letter-paper .lt-to .guest-mark{background:none;padding:0 .08em;display:inline-block;transform-origin:50% 60%;animation:guestPulse 2.2s ease-in-out infinite}
+@keyframes guestPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
