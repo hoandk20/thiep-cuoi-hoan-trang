@@ -602,3 +602,51 @@ body:has(#opening:not(.kiss):not(.open):not(.gone)) #fx{opacity:0}
 }
 /* nhãn viết hoa cũng dùng serif cho đồng bộ với hoa văn */
 .hs-kicker,.role,.event-side,.ag-who,.tl-date,.section-kicker{font-family:var(--serif);font-weight:400}
+
+/* ================= Thêm chuyển động cho trang ================= */
+/* hoa văn dưới tiêu đề: vẽ dần từ giữa ra hai bên */
+.section-title.reveal::after{transform:scaleX(0);opacity:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1) .35s,opacity .6s .35s}
+.section-title.reveal.in::after{transform:scaleX(1);opacity:1}
+/* hoa văn rời: nở ra */
+.flourish{animation:flourishIn 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes flourishIn{from{clip-path:inset(0 50% 0 50%);opacity:0}to{clip-path:inset(0 0 0 0);opacity:1}}
+/* ảnh câu chuyện: phóng nhẹ khi hiện + chấm tim nảy */
+.tl-item.reveal .tl-photo img{transform:scale(1.18);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.tl-item.reveal.in .tl-photo img{transform:scale(1)}
+.tl-item.reveal.in:hover .tl-photo img{transform:scale(1.06)}
+.tl-item.reveal .tl-dot{transform:scale(0);transition:transform .6s cubic-bezier(.34,1.8,.5,1) .5s}
+.tl-item.reveal.in .tl-dot{transform:scale(1);animation:dotPulse 2.4s ease-out 1.2s infinite}
+@keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(200,16,46,.45)}70%,100%{box-shadow:0 0 0 12px rgba(200,16,46,0)}}
+/* thẻ mừng cưới: lật nhẹ vào */
+.gift-card.reveal{transform:perspective(800px) rotateY(-28deg) translateY(30px)}
+.gift-card.reveal.in{transform:none}
+/* sự kiện + cô dâu chú rể: phóng nhẹ */
+.event-card.reveal{transform:translateY(40px) scale(.94)}
+.event-card.reveal.in{transform:none}
+/* số đếm ngược: lật khi đổi */
+.countdown b{display:inline-block}
+.countdown b.tick{animation:cdTick .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cdTick{0%{transform:translateY(-35%) scale(.85);opacity:.2}100%{transform:none;opacity:1}}
+/* con dấu và ảnh hero: bồng bềnh */
+.hs-seal{animation:sealFloat 4s ease-in-out infinite}
+@keyframes sealFloat{50%{transform:translate(-50%,-58%) rotate(-6deg)}}
+.hs-names.reveal{transform:translateY(30px) scale(.92);letter-spacing:.12em;transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1),letter-spacing 1.6s ease}
+.hs-names.reveal.in{transform:none;letter-spacing:normal}
+.hs-amp{display:inline-block;animation:ampBeat 2.6s ease-in-out infinite}
+@keyframes ampBeat{0%,60%,100%{transform:none}30%{transform:scale(1.18) rotate(-6deg)}}
+/* nút: nhịp nhẹ thu hút */
+.btn-outline{transition:transform .25s,background .25s,color .25s}
+.btn-outline.reveal.in{animation:btnNudge 3.2s ease-in-out 1.5s infinite}
+@keyframes btnNudge{0%,80%,100%{transform:none}86%{transform:translateY(-4px)}92%{transform:translateY(1px)}}
+/* dải trích dẫn + chân trang: tim bay lên */
+.quote-band,.footer{position:relative;overflow:hidden}
+.float-hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.float-hearts i{position:absolute;bottom:-30px;font-style:normal;color:rgba(242,213,138,.4);animation:heartUp linear infinite}
+@keyframes heartUp{0%{transform:translateY(0) translateX(0) rotate(0);opacity:0}10%{opacity:1}50%{transform:translateY(-50vh) translateX(18px) rotate(15deg)}
+  100%{transform:translateY(-110vh) translateX(-12px) rotate(-10deg);opacity:0}}
+.qb-inner,.footer-inner{position:relative;z-index:2}
+.footer .huge{animation:hugeGlow 3.6s ease-in-out infinite}
+@keyframes hugeGlow{50%{filter:drop-shadow(0 0 14px rgba(242,213,138,.55))}}
+@media (prefers-reduced-motion:reduce){
+  .float-hearts,.hs-seal,.hs-amp,.btn-outline.reveal.in,.footer .huge,.tl-item.reveal.in .tl-dot{animation:none!important}
+}

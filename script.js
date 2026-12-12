@@ -209,12 +209,14 @@
   /* ---- Countdown ---- */
   const target = new Date(W.countdownTo).getTime();
   const pad = n => String(n).padStart(2, '0');
+  const setCd = (id, v) => { const el = $(id); v = String(v); if (el.textContent === v) return;
+    el.textContent = v; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); };
   function tick() {
     let d = Math.max(0, target - Date.now()) / 1000;
-    $('#cd-d').textContent = Math.floor(d / 86400); d %= 86400;
-    $('#cd-h').textContent = pad(Math.floor(d / 3600));
-    $('#cd-m').textContent = pad(Math.floor((d % 3600) / 60));
-    $('#cd-s').textContent = pad(Math.floor(d % 60));
+    setCd('#cd-d', Math.floor(d / 86400)); d %= 86400;
+    setCd('#cd-h', pad(Math.floor(d / 3600)));
+    setCd('#cd-m', pad(Math.floor((d % 3600) / 60)));
+    setCd('#cd-s', pad(Math.floor(d % 60)));
   }
   tick(); setInterval(tick, 1000);
 
@@ -226,7 +228,18 @@
 
   /* ---- Reveal on scroll ---- */
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
+  // xuất hiện so le: các phần tử cùng nhóm hiện lần lượt
+  $$('.timeline .tl-item').forEach((el, i) => el.classList.add(i % 2 ? 'from-right' : 'from-left'));
+  $$('.gift-card, .event-card, .person').forEach(el => { const sib = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+    const i = sib.indexOf(el); if (i > 0) el.style.transitionDelay = (i * .15) + 's'; });
   $$('.reveal').forEach(el => io.observe(el));
+
+  /* ---- Tim vàng bay lên ở dải trích dẫn & chân trang ---- */
+  $$('.quote-band, .footer').forEach(sec => {
+    const box = document.createElement('div'); box.className = 'float-hearts'; box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="left:${(i * 8.3 + Math.random() * 6).toFixed(1)}%;font-size:${(10 + Math.random() * 14).toFixed(0)}px;animation-duration:${(9 + Math.random() * 8).toFixed(1)}s;animation-delay:-${(Math.random() * 14).toFixed(1)}s">❤</i>`).join('');
+    sec.prepend(box);
+  });
 
   /* ---- Cô dâu chú rể nắm tay đi phát thiệp (vòng 14s, chỉ chạy khi đang nhìn thấy) ----
      đi tới từng khách → cúi đầu, cô dâu trao thiệp → khách nhận, nhảy, nói, thả tim

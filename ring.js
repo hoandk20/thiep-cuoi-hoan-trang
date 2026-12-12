@@ -22,7 +22,7 @@
     const info = W.days.find(x => +x.day === d);
     const lu = info && (info.lunar.match(/(\d+) tháng (\d+)/) || []);
     cells += `<div class="cal-d${mk ? ' cal-mk' : ''}${(first + d - 1) % 7 === 0 ? ' cal-sun' : ''}" ${mk ? `data-day="${d}"` : ''}>
-      <span>${d}</span>${lu && lu[1] ? `<small class="cal-lu">${lu[1]}/${lu[2]} ÂL</small>` : ''}
+      ${mk ? '<svg class="cal-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 15.5 1 11.8 1 7.2 1 3.8 3.6 1.5 6.6 1.5c2.1 0 3.8 1.1 5.4 3 1.6-1.9 3.3-3 5.4-3 3 0 5.6 2.3 5.6 5.7 0 4.6-4 8.3-11 13.8Z"/></svg>' : ''}<span>${d}</span>${lu && lu[1] ? `<small class="cal-lu">${lu[1]}/${lu[2]} ÂL</small>` : ''}
     </div>`;
   }
   const cal = document.createElement('div');
@@ -117,6 +117,8 @@
     drawn = Math.max(drawn, p);
     bandPaths.forEach(el => el.style.strokeDashoffset = 1 - drawn);
     cal.classList.toggle('band-done', drawn > .98);
+    // 2 trái tim đỏ lần lượt hiện lên ở 2 ngày cưới khi nhẫn lướt qua
+    marked.forEach((d, i) => { const c = $(`.cal-d[data-day="${d}"]`); if (c) c.classList.toggle('on', drawn > (i + 1) / (marked.length + 1)); });
   }
 
   let ticking = false;
@@ -164,13 +166,35 @@
         x = A.ax + (bx - A.ax) * p + arc; y = A.ay + (by - A.ay) * p;
         // xoay nhẹ trên đường rơi: một vòng tròn trọn (bắt đầu và kết thúc thẳng đứng) + lắc nghiêng 3D
         const dir = i % 2 ? -1 : 1;
-        rot = dir * 360 * p + Math.sin(p * Math.PI * 2) * 10 * dir;
-        spinY = Math.sin(p * Math.PI) * 35 * dir;
+        rot = dir * 720 * p + Math.sin(p * Math.PI * 2) * 14 * dir;
+        spinY = Math.sin(p * Math.PI) * 55 * dir;
         scale = A.sc + (bs - A.sc) * p;
       }
     }
     ring.style.opacity = 1;
-    ring.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) perspective(500px) rotateY(${spinY}deg) rotate(${rot}deg) scale(${scale})`;
+    T = { x, y, rot, scale, spinY };
+    if (!C) C = { ...T };
+    animate();
+  }
+  // làm mượt: nhẫn đuổi theo vị trí đích theo thời gian thực (không giật theo từng nấc cuộn)
+  let T = null, C = null, raf = 0, last = 0;
+  function animate() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
+  function step(now) {
+    raf = 0;
+    if (!T || !C) return;
+    const dt = Math.min(64, now - last); last = now;
+    const k = 1 - Math.exp(-dt / 110);
+    let moving = false;
+    // khi chuyển chặng, góc đích có thể nhảy 720° → đổi C.rot tương đương để không xoay ngược
+    while (T.rot - C.rot > 540) C.rot += 720;
+    while (C.rot - T.rot > 540) C.rot -= 720;
+    for (const key of ['x', 'y', 'rot', 'scale', 'spinY']) {
+      const diff = T[key] - C[key];
+      C[key] += diff * k;
+      if (Math.abs(diff) > (key === 'scale' ? .002 : .3)) moving = true;
+    }
+    ring.style.transform = `translate(${C.x}px, ${C.y}px) translate(-50%, -50%) perspective(500px) rotateY(${C.spinY}deg) rotate(${C.rot}deg) scale(${C.scale})`;
+    if (moving) { raf = requestAnimationFrame(step); }
   }
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', req, { passive: true });
