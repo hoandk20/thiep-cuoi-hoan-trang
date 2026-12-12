@@ -19,14 +19,20 @@
   for (let i = 0; i < first; i++) cells += '<div></div>';
   for (let d = 1; d <= nDays; d++) {
     const mk = marked.includes(d);
+    const info = W.days.find(x => +x.day === d);
+    const lu = info && (info.lunar.match(/(\d+) tháng (\d+)/) || []);
     cells += `<div class="cal-d${mk ? ' cal-mk' : ''}${(first + d - 1) % 7 === 0 ? ' cal-sun' : ''}" ${mk ? `data-day="${d}"` : ''}>
-      <span>${d}</span>
+      <span>${d}</span>${lu && lu[1] ? `<small class="cal-lu">${lu[1]}/${lu[2]} ÂL</small>` : ''}
     </div>`;
   }
   const cal = document.createElement('div');
   cal.className = 'wed-cal reveal in';
-  cal.innerHTML = `<p class="cal-title">Tháng ${M + 1} · ${Y}</p><div class="cal-grid">${cells}</div>
-    <p class="cal-note">♥ ${marked.join(' & ')} . ${String(M + 1).padStart(2, '0')} — ngày chung đôi</p>`;
+  const canChi = ((W.days[0].lunar || '').match(/năm (.*)$/) || [, ''])[1];
+  cal.innerHTML = `<div class="cal-rings" aria-hidden="true"><i></i><i></i></div>
+    <div class="cal-head"><p class="cal-title">Tháng ${M + 1}</p><p class="cal-year">${Y}${canChi ? ' · Năm ' + canChi : ''}</p></div>
+    <div class="cal-body"><div class="cal-grid">${cells}</div>
+    <p class="cal-note">${W.days.map(x => `${x.weekday} <b>${x.day}</b>`).join(' &nbsp;&amp;&nbsp; ')}</p>
+    <p class="cal-note2">— ngày chung đôi —</p></div>`;
   const days = $('#days');
   if (days) days.insertAdjacentElement('afterend', cal);
   // vành vàng hình bầu dục ôm các ngày cưới — được vẽ bởi viên kim cương
@@ -43,7 +49,7 @@
     const rs = marked.map(d => $(`.cal-d[data-day="${d}"]`).getBoundingClientRect());
     const x1 = Math.min(...rs.map(r => r.left)), x2 = Math.max(...rs.map(r => r.right));
     const y1 = Math.min(...rs.map(r => r.top)), y2 = Math.max(...rs.map(r => r.bottom));
-    const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, rx = (x2 - x1) / 2 + 6, ry = (y2 - y1) / 2 + 2;
+    const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, rx = (x2 - x1) / 2 + 12, ry = (y2 - y1) / 2 + 3;
     return { cx, cy, rx, ry, gx: g.left, gy: g.top, gw: g.width, gh: g.height };
   }
   function drawBand(G) {
