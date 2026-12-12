@@ -150,23 +150,43 @@
     cfBtns.forEach((b, i) => b.classList.toggle('on', i === cfCur));
   }
   const cfGo = i => { cfCur = (i + N) % N; cfRender(); };
-  let cfHold = 0, cfVisible = false;
-  const cfPause = () => (cfHold = Date.now() + 7000);
-  setInterval(() => { if (cfVisible && lb.hidden && Date.now() > cfHold && !document.hidden) cfGo(cfCur + 1); }, 3200);
-  new IntersectionObserver(es => (cfVisible = es[0].isIntersecting), { threshold: .3 }).observe(cf);
+  // tự chuyển ảnh: hẹn giờ lại sau mỗi lần chuyển; người dùng chạm/vuốt thì nghỉ 5s rồi chạy tiếp
+  let cfTimer = 0;
+  const cfInView = () => { const r = cf.getBoundingClientRect(); return r.bottom > innerHeight * .15 && r.top < innerHeight * .85; };
+  function cfSchedule(delay = 3200) {
+    clearTimeout(cfTimer);
+    cfTimer = setTimeout(() => {
+      const lbOpen = !$('#lightbox').hidden;
+      if (!document.hidden && !lbOpen && cfInView()) cfGo(cfCur + 1);
+      cfSchedule();
+    }, delay);
+  }
+  const cfPause = () => cfSchedule(5000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) cfSchedule(); });
+  addEventListener('pageshow', () => cfSchedule());
   cf.addEventListener('click', e => {
     const f = e.target.closest('figure'); if (!f || cfMoved) return;
     const i = +f.dataset.i; cfPause();
     if (i === cfCur) openLb(i); else cfGo(i);
   });
   cfDots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cfPause(); cfGo(+b.dataset.i); } });
-  // vuốt trái/phải
-  let cfX = 0, cfY = 0, cfMoved = false;
-  cf.addEventListener('touchstart', e => { cfX = e.touches[0].clientX; cfY = e.touches[0].clientY; cfMoved = false; }, { passive: true });
-  cf.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - cfX, dy = e.changedTouches[0].clientY - cfY;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { cfMoved = true; cfPause(); cfGo(cfCur + (dx < 0 ? 1 : -1)); setTimeout(() => (cfMoved = false), 350); }
-  });
+  // vuốt trái/phải (cảm ứng + kéo chuột); iPhone có thể huỷ chạm giữa chừng (touchcancel) nên xử lý cả trường hợp đó
+  let cfX = 0, cfY = 0, cfMoved = false, cfDown = false, cfLastX = 0, cfLastY = 0;
+  const cfStart = (x, y) => { cfDown = true; cfX = cfLastX = x; cfY = cfLastY = y; cfMoved = false; cfPause(); };
+  const cfEnd = () => {
+    if (!cfDown) return; cfDown = false;
+    const dx = cfLastX - cfX, dy = cfLastY - cfY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { cfMoved = true; cfGo(cfCur + (dx < 0 ? 1 : -1)); setTimeout(() => (cfMoved = false), 350); }
+    cfPause();
+  };
+  cf.addEventListener('touchstart', e => cfStart(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+  cf.addEventListener('touchmove', e => { cfLastX = e.touches[0].clientX; cfLastY = e.touches[0].clientY; }, { passive: true });
+  cf.addEventListener('touchend', e => { cfLastX = e.changedTouches[0].clientX; cfLastY = e.changedTouches[0].clientY; cfEnd(); });
+  cf.addEventListener('touchcancel', cfEnd);
+  cf.addEventListener('mousedown', e => { cfStart(e.clientX, e.clientY); e.preventDefault(); });
+  addEventListener('mousemove', e => { if (cfDown) { cfLastX = e.clientX; cfLastY = e.clientY; } });
+  addEventListener('mouseup', cfEnd);
+  cfSchedule();
   cfRender();
   const lb = $('#lightbox'), lbImg = $('img', lb);
   let cur = 0;
