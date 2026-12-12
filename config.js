@@ -8,14 +8,14 @@ window.WEDDING = {
     fullName: "Kiều Đình Hoàn",
     born: 2000,
     intro: "Một chàng trai hiền lành, chân thành, luôn mang lại tiếng cười cho mọi người xung quanh. Và rồi anh đã tìm thấy nửa kia của đời mình.",
-    parents: "Con trai của Ông Huân & Bà Thuần"
+    parents: "Ông Huân & Bà Thuần"
   },
   bride: {
     shortName: "Thu Trang",
     fullName: "Từ Nữ Thu Trang",
     born: 2005,
     intro: "Một cô gái dịu dàng, tinh tế và đáng yêu. Nụ cười của cô là điều khiến anh muốn được nhìn thấy mỗi ngày.",
-    parents: "Con gái của Ông Hữu & Bà Thiết"
+    parents: "Ông Hữu & Bà Thiết"
   },
 
   // Bộ đếm ngược đếm tới thời điểm này (giờ Việt Nam)
