@@ -130,7 +130,7 @@
     // cuộn nhanh qua lịch: vành vẫn được vẽ trọn
     pts.forEach(P => { if (P.s.type === 'band' && focus >= P.docY + P.h) setDrawn(1); });
 
-    let x, y, rot = 0, scale = 1;
+    let x, y, rot = 0, scale = 1, spinY = 0;
     const last = pts[pts.length - 1];
     if (focus <= pts[0].docY) { x = pts[0].ax; y = pts[0].ay; scale = pts[0].sc; }
     else if (focus >= last.docY) { x = last.ax; y = last.ay; scale = last.sc; }
@@ -156,12 +156,15 @@
         const arc = Math.sin(Math.PI * p) * Math.min(140, innerWidth * .28) * (i % 2 ? -1 : 1);
         const bx = B.inX ?? B.ax, by = B.inY ?? B.ay, bs = B.inSc ?? B.sc;
         x = A.ax + (bx - A.ax) * p + arc; y = A.ay + (by - A.ay) * p;
-        rot = Math.sin(p * Math.PI * 2) * 22 * (i % 2 ? -1 : 1);
+        // xoay nhẹ trên đường rơi: một vòng tròn trọn (bắt đầu và kết thúc thẳng đứng) + lắc nghiêng 3D
+        const dir = i % 2 ? -1 : 1;
+        rot = dir * 360 * p + Math.sin(p * Math.PI * 2) * 10 * dir;
+        spinY = Math.sin(p * Math.PI) * 35 * dir;
         scale = A.sc + (bs - A.sc) * p;
       }
     }
     ring.style.opacity = 1;
-    ring.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${rot}deg) scale(${scale})`;
+    ring.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) perspective(500px) rotateY(${spinY}deg) rotate(${rot}deg) scale(${scale})`;
   }
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', req, { passive: true });
