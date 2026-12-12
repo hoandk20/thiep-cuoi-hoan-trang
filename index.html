@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=62">
+  <link rel="stylesheet" href="style.css?v=63">
   <link rel="stylesheet" href="ring.css?v=4">
 </head>
 <body class="locked">
@@ -245,6 +245,20 @@
       <div class="flash" id="flash"></div>
     </div>
     <button class="skip-btn" id="skipBtn" type="button">Bỏ qua ›</button>
+
+    <!-- Lá thư rút ra từ phong bì: lời gửi khách mời -->
+    <div class="letter-wrap" id="letter" aria-hidden="true">
+      <article class="letter-paper">
+        <span class="lt-stamp">囍</span>
+        <p class="lt-to">Kính gửi <b id="letterGuest">Bạn</b>,</p>
+        <p>Có những hành trình bắt đầu từ một ánh nhìn, và có những yêu thương đủ lớn để hai người quyết định cùng nhau đi hết cuộc đời.</p>
+        <p>Sau những năm tháng bên nhau, chúng mình đã chọn ngày <b>27 &amp; 28 tháng 12 năm 2026</b> để chính thức về chung một nhà. Niềm vui ấy sẽ trọn vẹn hơn rất nhiều khi có sự hiện diện và lời chúc phúc của những người thân yêu.</p>
+        <p>Chúng mình trân trọng kính mời tới chung vui cùng gia đình hai bên. Sự có mặt của quý vị là niềm vinh hạnh và hạnh phúc lớn lao của chúng mình.</p>
+        <p class="lt-sign-pre">Thương mến,</p>
+        <p class="lt-sign">Đình Hoàn &amp; Thu Trang</p>
+        <button class="btn-gold lt-btn" id="letterBtn" type="button">Mở thiệp ♥</button>
+      </article>
+    </div>
   </div>
 
   <canvas id="fx"></canvas>
@@ -530,7 +544,7 @@
   <div id="toast" class="toast"></div>
 
   <script src="config.js?v=60"></script>
-  <script src="script.js?v=62"></script>
+  <script src="script.js?v=63"></script>
   <script src="ring.js?v=8"></script>
 </body>
 </html>
