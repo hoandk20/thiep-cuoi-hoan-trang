@@ -351,27 +351,16 @@
     document.body.classList.remove('locked');
     setTimeout(() => op.classList.add('gone'), 2400);
   }
-  // chạm phong bì → nắp mở, lá thư rút ra; bấm "Mở thiệp" trên thư → diễn hoạt
-  let lettered = false;
-  function showLetter() {
-    if (lettered) return; lettered = true;
-    userPaused = false; tryPlay();              // nhạc chạy ngay khi chạm phong bì
-    op.classList.add('letter');
-    $('#letter').setAttribute('aria-hidden', 'false');
-    setTimeout(() => $('#letterBtn').focus({ preventScroll: true }), 1600);
-  }
-  $('#letterBtn').addEventListener('click', e => { e.stopPropagation(); openCard(); });
+  // chạm phong bì → diễn hoạt rồi vào trang; lá thư nằm sẵn ở đầu trang
   function openCard() {
     if (opened) return; opened = true;
     userPaused = false; tryPlay();
-    op.classList.remove('letter');
-    $('#letter').setAttribute('aria-hidden', 'true');
     op.classList.add('kiss');
     coupleTimeline();
     timers.push(setTimeout(finish, 11200));
   }
-  env.addEventListener('click', showLetter);
-  env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showLetter(); } });
+  env.addEventListener('click', openCard);
+  env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(); } });
   $('#skipBtn').addEventListener('click', finish);
   // chạm vào màn hình trong lúc diễn hoạt → thả tim tại chỗ chạm
   let tapN = 0;

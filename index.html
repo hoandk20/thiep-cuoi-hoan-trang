@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=76">
+  <link rel="stylesheet" href="style.css?v=77">
   <link rel="stylesheet" href="ring.css?v=5">
 </head>
 <body class="locked">
@@ -64,30 +64,15 @@
     <div class="door right"><div class="door-inner"><span class="door-xi">囍</span></div></div>
     <!-- Thiệp mời đơn giản: bấm vào bất kỳ đâu trên thiệp để mở -->
     <div class="gate-card envelope env2" id="envelope" role="button" tabindex="0" aria-label="Mở thiệp">
-      <svg class="e2-sprig tl" viewBox="0 0 120 150" aria-hidden="true">
-        <defs>
-          <radialGradient id="e2rose" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#b23a4f"/><stop offset=".6" stop-color="#7a1c30"/><stop offset="1" stop-color="#4a0d1b"/></radialGradient>
-          <radialGradient id="e2cream" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e6d3b0"/></radialGradient>
-          <g id="e2bud"><circle r="15" fill="url(#e2rose)"/><path d="M0 0a2.5 2.5 0 1 1 2.5 2.5a5 5 0 1 1-5-5a7.5 7.5 0 1 1 7.5 7.5a10 10 0 0 1-10-10" fill="none" stroke="#3d0a16" stroke-opacity=".5" stroke-width="1.3"/></g>
-        </defs>
-        <g id="e2sprigAll">
-        <path d="M6 2C30 30 44 52 58 96" fill="none" stroke="#8a6a4a" stroke-width="1.3"/>
-        <path d="M40 4C38 24 46 40 70 54M78 8C64 22 60 30 58 44" fill="none" stroke="#8a6a4a" stroke-width="1"/>
-        <g fill="#7a1c30"><circle cx="40" cy="6" r="2.4"/><circle cx="46" cy="22" r="2.2"/><circle cx="58" cy="44" r="2.4"/><circle cx="70" cy="54" r="2.6"/><circle cx="78" cy="8" r="2.2"/><circle cx="66" cy="20" r="2"/></g>
-        <g fill="#8fa27a"><path d="M22 70c12-6 22 0 24 8-12 4-20 0-24-8Z"/><path d="M4 112c8-10 20-10 26-4-8 8-18 8-26 4Z"/><path d="M30 34c-2-12 6-20 14-20 0 12-6 18-14 20Z"/><path d="M8 138c2-10 12-16 20-12-4 10-12 14-20 12Z"/></g>
-        <use href="#e2bud" transform="translate(16 58) scale(1.25)"/>
-        <use href="#e2bud" transform="translate(14 100) scale(1.1)"/>
-        <g transform="translate(40 84)"><circle r="12" fill="url(#e2cream)"/><path d="M0 0a2 2 0 1 1 2 2a4 4 0 1 1-4-4a6 6 0 1 1 6 6" fill="none" stroke="#b89a6a" stroke-width="1"/></g>
-        </g>
-      </svg>
-      <svg class="e2-sprig br" viewBox="0 0 120 150" aria-hidden="true"><use href="#e2sprigAll"/></svg>
-      <div class="e2-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.3 2.8 4.5 6.6 4.5c2.2 0 3.7 1.2 5.4 3.1 1.7-1.9 3.2-3.1 5.4-3.1 3.8 0 5.8 3.8 4.2 7.3C19.5 16.4 12 21 12 21Z" fill="#f7ead8"/></svg></div>
+      <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+      <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+      <svg class="e2-seal" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="sealG2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".45" stop-color="#d9a640"/><stop offset="1" stop-color="#8a5d16"/></radialGradient><radialGradient id="sealIn2" cx=".6" cy=".7" r=".8"><stop offset="0" stop-color="#f3cf73"/><stop offset="1" stop-color="#b07d22"/></radialGradient></defs><path d="M95.8 50.0 L94.8 55.9 L92.8 61.5 L88.6 66.0 L91.6 74.0 L83.8 75.9 L80.6 80.6 L77.6 86.0 L73.5 90.7 L66.2 89.0 L61.9 94.3 L56.3 97.5 L50.0 93.0 L44.1 95.1 L38.0 94.7 L32.6 91.9 L28.9 86.6 L20.8 88.0 L18.4 81.6 L14.7 77.1 L12.7 71.5 L4.2 69.0 L9.5 60.9 L4.3 56.0 L3.4 50.0 L4.5 44.0 L10.1 39.3 L5.6 31.6 L11.0 27.5 L15.6 23.6 L16.9 16.9 L21.3 12.6 L28.3 12.4 L32.9 8.8 L37.3 2.6 L44.4 7.6 L50.0 5.7 L55.9 5.6 L61.9 5.4 L65.5 12.6 L73.7 8.9 L77.7 13.9 L81.3 18.7 L84.7 23.4 L92.5 25.5 L89.3 33.7 L93.0 38.5 L95.4 44.0Z" fill="url(#sealG2)" stroke="#7a5214" stroke-width=".8" stroke-linejoin="round"/><circle cx="50" cy="50" r="31" fill="url(#sealIn2)" stroke="#8a5d16" stroke-width="1.6"/><circle cx="50" cy="50" r="28" fill="none" stroke="rgba(255,240,190,.55)" stroke-width=".8"/><path d="M50 64C38 55 33 49 36 42C38.5 36.5 46 36 50 42.5C54 36 61.5 36.5 64 42C67 49 62 55 50 64Z" fill="none" stroke="#7a5214" stroke-width="2.6" stroke-linejoin="round"/><path d="M50 62C39.5 54 35.5 48.6 38 43" fill="none" stroke="rgba(255,240,190,.7)" stroke-width="1"/></svg>
       <p class="e2-label">Kính gửi</p>
       <p class="e2-guest" id="guestName"></p>
-      <div class="e2-divider" aria-hidden="true"><i></i><span>❦</span><i></i></div>
+      <svg class="flourish e2-flourish" aria-hidden="true"><use href="#flourish"/></svg>
       <p class="e2-date" data-k="dateText"></p>
       <p class="e2-invite">Trân trọng kính mời</p>
-      <span id="openBtn" class="e2-btn">Mở thiệp</span>
+      <span id="openBtn" class="btn-gold e2-btn">Mở thiệp ♥</span>
     </div>
 
     <!-- Hoạt ảnh cô dâu chú rể hôn nhau -->
@@ -259,24 +244,24 @@
     </div>
     <button class="skip-btn" id="skipBtn" type="button">Bỏ qua ›</button>
 
-    <!-- Lá thư rút ra từ phong bì: lời gửi khách mời -->
-    <div class="letter-wrap" id="letter" aria-hidden="true">
-      <article class="letter-paper">
-        <span class="lt-stamp">囍</span>
-        <p class="lt-to">Kính gửi <b class="guest-mark" id="letterGuest">Bạn</b>,</p>
-        <p>Với tất cả niềm vui và hạnh phúc, chúng tôi xin được báo tin: chúng tôi sắp chính thức về chung một nhà.</p>
-        <p>Lễ cưới sẽ được tổ chức vào ngày <b>27 &amp; 28 tháng 12 năm 2026</b>. Đây là dấu mốc thật đặc biệt, và chúng tôi mong được chia sẻ khoảnh khắc ấy cùng những người thân yêu nhất.</p>
-        <p>Sự có mặt và lời chúc phúc của <span class="guest-mark" id="letterGuest2">bạn</span> chính là món quà ý nghĩa nhất, giúp ngày vui của chúng tôi thêm trọn vẹn. Rất mong được đón tiếp và cùng chung vui!</p>
-        <p class="lt-sign-pre">Thương mến,</p>
-        <p class="lt-sign">Đình Hoàn &amp; Thu Trang</p>
-        <button class="btn-gold lt-btn" id="letterBtn" type="button">Mở thiệp ♥</button>
-      </article>
-    </div>
   </div>
 
   <canvas id="fx"></canvas>
   <button id="musicBtn" class="music-btn" aria-label="Bật/tắt nhạc"><span class="disc">♫</span></button>
   <audio id="bgm" loop preload="none"></audio>
+
+  <!-- ====== LÁ THƯ GỬI KHÁCH MỜI (đầu trang) ====== -->
+  <section class="letter-wrap" id="letter">
+    <article class="letter-paper reveal">
+      <span class="lt-stamp">囍</span>
+      <p class="lt-to">Kính gửi <b class="guest-mark" id="letterGuest">Bạn</b>,</p>
+      <p>Với tất cả niềm vui và hạnh phúc, chúng tôi xin được báo tin: chúng tôi sắp chính thức về chung một nhà.</p>
+      <p>Lễ cưới sẽ được tổ chức vào ngày <b>27 &amp; 28 tháng 12 năm 2026</b>. Đây là dấu mốc thật đặc biệt, và chúng tôi mong được chia sẻ khoảnh khắc ấy cùng những người thân yêu nhất.</p>
+      <p>Sự có mặt và lời chúc phúc của <span class="guest-mark" id="letterGuest2">bạn</span> chính là món quà ý nghĩa nhất, giúp ngày vui của chúng tôi thêm trọn vẹn. Rất mong được đón tiếp và cùng chung vui!</p>
+      <p class="lt-sign-pre">Thương mến,</p>
+      <p class="lt-sign">Đình Hoàn &amp; Thu Trang</p>
+    </article>
+  </section>
 
   <!-- ====== HERO ====== -->
   <header class="hero" id="top">
@@ -563,7 +548,7 @@
   <div id="toast" class="toast"></div>
 
   <script src="config.js?v=71"></script>
-  <script src="script.js?v=74"></script>
+  <script src="script.js?v=75"></script>
   <script src="ring.js?v=11"></script>
 </body>
 </html>
