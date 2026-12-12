@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=74">
+  <link rel="stylesheet" href="style.css?v=76">
   <link rel="stylesheet" href="ring.css?v=5">
 </head>
 <body class="locked">
@@ -62,19 +62,32 @@
   <div id="opening">
     <div class="door left"><div class="door-inner"><span class="door-xi">囍</span></div></div>
     <div class="door right"><div class="door-inner"><span class="door-xi">囍</span></div></div>
-    <!-- Phong bì thư: bấm vào bất kỳ đâu trên phong bì để mở -->
-    <div class="gate-card envelope" id="envelope" role="button" tabindex="0" aria-label="Mở thiệp">
-      <div class="env-flap"><div class="env-flap-in"></div></div>
-      <div class="env-seal">囍</div>
-      <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
-      <div class="env-guest" id="envGuest">
-        <p class="eg-label">Kính gửi</p>
-        <p class="eg-name guest-hl" id="guestName"></p>
-      </div>
-      <p class="env-small">Trân trọng kính mời tới dự lễ thành hôn</p>
-      <svg class="flourish"><use href="#flourish"/></svg>
-      <p class="env-date" data-k="dateText"></p>
-      <span id="openBtn" class="btn-gold">Mở thiệp ✉</span>
+    <!-- Thiệp mời đơn giản: bấm vào bất kỳ đâu trên thiệp để mở -->
+    <div class="gate-card envelope env2" id="envelope" role="button" tabindex="0" aria-label="Mở thiệp">
+      <svg class="e2-sprig tl" viewBox="0 0 120 150" aria-hidden="true">
+        <defs>
+          <radialGradient id="e2rose" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#b23a4f"/><stop offset=".6" stop-color="#7a1c30"/><stop offset="1" stop-color="#4a0d1b"/></radialGradient>
+          <radialGradient id="e2cream" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e6d3b0"/></radialGradient>
+          <g id="e2bud"><circle r="15" fill="url(#e2rose)"/><path d="M0 0a2.5 2.5 0 1 1 2.5 2.5a5 5 0 1 1-5-5a7.5 7.5 0 1 1 7.5 7.5a10 10 0 0 1-10-10" fill="none" stroke="#3d0a16" stroke-opacity=".5" stroke-width="1.3"/></g>
+        </defs>
+        <g id="e2sprigAll">
+        <path d="M6 2C30 30 44 52 58 96" fill="none" stroke="#8a6a4a" stroke-width="1.3"/>
+        <path d="M40 4C38 24 46 40 70 54M78 8C64 22 60 30 58 44" fill="none" stroke="#8a6a4a" stroke-width="1"/>
+        <g fill="#7a1c30"><circle cx="40" cy="6" r="2.4"/><circle cx="46" cy="22" r="2.2"/><circle cx="58" cy="44" r="2.4"/><circle cx="70" cy="54" r="2.6"/><circle cx="78" cy="8" r="2.2"/><circle cx="66" cy="20" r="2"/></g>
+        <g fill="#8fa27a"><path d="M22 70c12-6 22 0 24 8-12 4-20 0-24-8Z"/><path d="M4 112c8-10 20-10 26-4-8 8-18 8-26 4Z"/><path d="M30 34c-2-12 6-20 14-20 0 12-6 18-14 20Z"/><path d="M8 138c2-10 12-16 20-12-4 10-12 14-20 12Z"/></g>
+        <use href="#e2bud" transform="translate(16 58) scale(1.25)"/>
+        <use href="#e2bud" transform="translate(14 100) scale(1.1)"/>
+        <g transform="translate(40 84)"><circle r="12" fill="url(#e2cream)"/><path d="M0 0a2 2 0 1 1 2 2a4 4 0 1 1-4-4a6 6 0 1 1 6 6" fill="none" stroke="#b89a6a" stroke-width="1"/></g>
+        </g>
+      </svg>
+      <svg class="e2-sprig br" viewBox="0 0 120 150" aria-hidden="true"><use href="#e2sprigAll"/></svg>
+      <div class="e2-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.3 2.8 4.5 6.6 4.5c2.2 0 3.7 1.2 5.4 3.1 1.7-1.9 3.2-3.1 5.4-3.1 3.8 0 5.8 3.8 4.2 7.3C19.5 16.4 12 21 12 21Z" fill="#f7ead8"/></svg></div>
+      <p class="e2-label">Kính gửi</p>
+      <p class="e2-guest" id="guestName"></p>
+      <div class="e2-divider" aria-hidden="true"><i></i><span>❦</span><i></i></div>
+      <p class="e2-date" data-k="dateText"></p>
+      <p class="e2-invite">Trân trọng kính mời</p>
+      <span id="openBtn" class="e2-btn">Mở thiệp</span>
     </div>
 
     <!-- Hoạt ảnh cô dâu chú rể hôn nhau -->
