@@ -474,8 +474,9 @@ body.lb-open{overflow:hidden}
 .album{background:var(--cream)}
 .cflow{position:relative;height:calc(min(300px,60vw) * 1.5 + 60px);max-width:900px;margin:0 auto;overflow:hidden;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .cflow figure{position:absolute;left:50%;top:24px;width:min(300px,60vw);aspect-ratio:2/3;margin:0;border-radius:16px;overflow:hidden;cursor:pointer;
-  background:#eee;box-shadow:0 14px 34px rgba(60,20,20,.22);transition:transform .8s cubic-bezier(.25,.8,.25,1),opacity .8s,filter .8s;will-change:transform}
-.cflow figure.on{cursor:zoom-in;box-shadow:0 20px 44px rgba(60,20,20,.3)}
+  background:#eee;box-shadow:0 14px 34px rgba(60,20,20,.22);transition:transform .9s cubic-bezier(.33,.1,.2,1),opacity .9s ease;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cflow figure::before{content:"";position:absolute;inset:0;z-index:1;background:#2a1418;opacity:var(--dim,0);transition:opacity .9s ease;pointer-events:none}
+.cflow figure.on{cursor:zoom-in}
 .cflow figure img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
 .cflow figure::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);pointer-events:none}
 .cf-dots{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:22px;flex-wrap:wrap}

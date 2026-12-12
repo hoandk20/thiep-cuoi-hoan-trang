@@ -132,7 +132,7 @@
   // Album dạng trình chiếu: ảnh giữa to, hai bên nhỏ dần phía sau, tự động trượt
   const cf = $('#cflow'), cfDots = $('#cfDots'), N = W.album.length;
   cf.innerHTML = W.album.map((src, i) =>
-    `<figure data-i="${i}"><img loading="${i < 3 || i > N - 3 ? 'eager' : 'lazy'}" src="${esc(url(src))}" alt="Ảnh cưới ${i + 1}" draggable="false"></figure>`).join('');
+    `<figure data-i="${i}"><img decoding="async" src="${esc(url(src))}" alt="Ảnh cưới ${i + 1}" draggable="false"></figure>`).join('');
   cfDots.innerHTML = W.album.map((_, i) => `<button type="button" aria-label="Ảnh ${i + 1}" data-i="${i}"></button>`).join('');
   const cfFigs = $$('figure', cf), cfBtns = $$('button', cfDots);
   let cfCur = 0;
@@ -140,10 +140,10 @@
     cfFigs.forEach((f, i) => {
       let d = i - cfCur; if (d > N / 2) d -= N; if (d < -N / 2) d += N;
       const a = Math.abs(d);
-      f.style.transform = `translateX(calc(-50% + ${d * 58}%)) scale(${Math.max(.5, 1 - a * .2)})`;
+      f.style.transform = `translate3d(calc(-50% + ${d * 58}%),0,0) scale(${Math.max(.5, 1 - a * .2)})`;
       f.style.zIndex = 20 - a;
       f.style.opacity = a > 2 ? 0 : 1 - a * .18;
-      f.style.filter = a ? `brightness(${1 - a * .08}) saturate(${1 - a * .25})` : 'none';
+      f.style.setProperty('--dim', Math.min(.45, a * .16));
       f.classList.toggle('on', !a);
       f.style.pointerEvents = a > 2 ? 'none' : '';
     });
@@ -570,6 +570,7 @@
   function burstAt(cx, cy, n, pal, speed = 1) { explode(cx * dpr, cy * dpr, n, pal, speed); }
   window.__burst = (x, y) => burstAt(x, y, 36, pals[1], .7);
 
+  const qrImgs = $$('.gift-card img');
   function loop() {
     ctx.clearRect(0, 0, w, h);
     for (const p of petals) {
@@ -598,6 +599,11 @@
       else { ctx.globalAlpha = k.life; ctx.fillStyle = k.c; ctx.beginPath(); ctx.arc(k.x, k.y, k.s, 0, 6.28); ctx.fill(); }
     }
     ctx.globalAlpha = 1;
+    // không vẽ cánh hoa / lấp lánh đè lên mã QR (tránh quét lỗi)
+    for (const q of qrImgs) {
+      const b = q.getBoundingClientRect();
+      if (b.bottom > 0 && b.top < innerHeight) ctx.clearRect((b.left - 14) * dpr, (b.top - 14) * dpr, (b.width + 28) * dpr, (b.height + 28) * dpr);
+    }
     requestAnimationFrame(loop);
   }
   loop();
