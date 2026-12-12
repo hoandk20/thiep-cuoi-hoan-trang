@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=79">
+  <link rel="stylesheet" href="style.css?v=80">
   <link rel="stylesheet" href="ring.css?v=5">
 </head>
 <body class="locked">
@@ -77,10 +77,6 @@
 
     <!-- Hoạt ảnh cô dâu chú rể hôn nhau -->
     <div class="kiss-scene" aria-hidden="true">
-      <div class="ks-head">
-        <p class="ks-kicker">Thiệp cưới</p>
-        <p class="ks-names"><span data-k="groom.shortName"></span><span data-k="bride.shortName"></span></p>
-      </div>
       <svg class="kiss-svg" viewBox="-220 -290 440 322">
         <defs>
           <linearGradient id="silGold" x1="0" y1="0" x2="0" y2="1">
@@ -238,10 +234,10 @@
 
         <!-- Đôi bồ câu kéo băng rôn -->
         <g class="doves" opacity="0">
-          <path d="M-62 4L-50 24M62 4L50 24" stroke="#f2d58a" stroke-width="1.2"/>
-          <path d="M-76 20H76L67 32L76 44H-76L-67 32Z" fill="#7a1c30" stroke="#f2d58a" stroke-width="1.5"/>
-          <text x="0" y="39" text-anchor="middle" font-family="Great Vibes,cursive" font-size="19" fill="#f7e3a8">Hoàn ❤ Trang</text>
-          <g transform="translate(-70 0)"><g class="dove-body">
+          <path d="M-86 4L-74 24M86 4L74 24" stroke="#f2d58a" stroke-width="1.2"/>
+          <path d="M-100 20H100L91 32L100 44H-100L-91 32Z" fill="#7a1c30" stroke="#f2d58a" stroke-width="1.5"/>
+          <text x="0" y="38.5" text-anchor="middle" font-family="Great Vibes,cursive" font-size="17" fill="#f7e3a8">Đình Hoàn ❤ Thu Trang</text>
+          <g transform="translate(-94 0)"><g class="dove-body">
               <path class="wing back" d="M-2 -2Q-10 -20 -24 -18Q-15 -6 -6 2Z" fill="#e6ddcc"/>
               <path d="M-11 0L-23 -6L-21 5Z" fill="#fff"/>
               <ellipse cx="0" cy="0" rx="13" ry="7" fill="#fff"/>
@@ -250,7 +246,7 @@
               <circle cx="12.8" cy="-5.2" r="1.1" fill="#2a0610"/>
               <path class="wing front" d="M-2 -2Q-6 -22 -19 -24Q-12 -8 -4 2Z" fill="#fff" stroke="#e6ddcc" stroke-width="1"/>
             </g></g>
-          <g transform="translate(70 0) scale(-1 1)"><g class="dove-body">
+          <g transform="translate(94 0) scale(-1 1)"><g class="dove-body">
               <path class="wing back" d="M-2 -2Q-10 -20 -24 -18Q-15 -6 -6 2Z" fill="#e6ddcc"/>
               <path d="M-11 0L-23 -6L-21 5Z" fill="#fff"/>
               <ellipse cx="0" cy="0" rx="13" ry="7" fill="#fff"/>
@@ -271,10 +267,7 @@
           <path d="M0 6C-10-4-4-12 0-6C4-12 10-4 0 6Z" fill="#e04a66" style="--dx:12px;--d:1s"/>
         </g>
       </svg>
-      <div class="ks-foot">
-        <p class="ks-invite">Trân trọng kính mời</p>
-        <p class="ks-guest" id="ksGuest">Quý khách</p>
-      </div>
+      <div class="ks-foot"></div>
       <p class="cd3" id="cd3"></p>
       <figure class="polaroid" id="polaroid">
         <img id="polaroidImg" alt="Ảnh cưới của cô dâu chú rể">
@@ -589,7 +582,7 @@
   <div id="toast" class="toast"></div>
 
   <script src="config.js?v=71"></script>
-  <script src="script.js?v=77"></script>
+  <script src="script.js?v=78"></script>
   <script src="ring.js?v=11"></script>
 </body>
 </html>

@@ -540,7 +540,7 @@ body:has(#opening:not(.kiss):not(.open):not(.gone)) #fx{opacity:0}
 
 /* ---------- Hoạt cảnh mở thiệp: phong cách giấy cắt truyền thống ---------- */
 #opening.kiss{background:#7e1222}
-.kiss-scene{display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:end;
+.kiss-scene{display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:end;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='800'%3E%3Cg fill='none' stroke='%23786454' stroke-opacity='.1' stroke-width='.7'%3E%3Cpath d='M319 599L278 624L232 634L171 620L112 629L66 656L13 691L-13 751L-15 778'/%3E%3Cpath d='M253 159L197 142L146 142L125 160L95 206L54 243L29 284'/%3E%3Cpath d='M186 373L251 395L267 416L306 463L308 508L320 541L311 574L300 603L273 665'/%3E%3Cpath d='M53 656L20 644L-10 608L-34 602L-78 592'/%3E%3Cpath d='M121 113L118 152L126 192L148 256L165 274L180 307L216 329'/%3E%3Cpath d='M348 61L386 62L431 31L460 18L503 29L563 28L604 45'/%3E%3Cpath d='M12 609L-37 640L-58 694L-76 750L-95 783L-87 849L-60 886L-31 911L4 971'/%3E%3Cpath d='M104 525L88 551L69 571L26 616L-7 647L-40 696L-63 740L-68 772L-76 811'/%3E%3Cpath d='M147 647L145 691L149 739L158 778L187 803'/%3E%3C/g%3E%3C/svg%3E") center/700px 1400px,
 
@@ -554,10 +554,10 @@ body:has(#opening:not(.kiss):not(.open):not(.gone)) #fx{opacity:0}
 .ks-head,.ks-foot{opacity:0;transform:translateY(14px);transition:opacity 1s 1s,transform 1s 1s}
 #opening.kiss .ks-head,#opening.kiss .ks-foot{opacity:1;transform:none}
 #opening.kiss .ks-foot{transition-delay:1.6s}
-.kiss-svg{width:min(540px,96vw,calc((100svh - 440px) * 1.36));margin:0;align-self:end;position:relative;z-index:1}
+.kiss-svg{width:min(540px,96vw,calc((100svh - 150px) * 1.36));margin:0;align-self:end;position:relative;z-index:1}
 .kiss-svg .groom,.kiss-svg .bride,.ks-stool,.ks-house{filter:drop-shadow(1.5px 3px 2.5px rgba(90,30,20,.25))}
 .ks-floor{filter:drop-shadow(0 4px 6px rgba(60,10,10,.25))}
-.ks-foot{width:100vw;justify-self:center;margin-top:-14px;padding:30px 16px clamp(50px,9vh,84px);text-align:center;
+.ks-foot{width:100vw;justify-self:center;margin-top:-14px;height:max(clamp(70px,14vh,130px),calc(46svh - 35vw));text-align:center;
   background:linear-gradient(180deg,#9b1a2b,#7e1222 60%,#6a0f1d);box-shadow:inset 0 10px 18px -10px rgba(0,0,0,.35)}
 .ks-invite{margin:0;font-family:var(--serif);text-transform:uppercase;letter-spacing:.35em;padding-left:.35em;font-size:clamp(.8rem,3.4vw,1rem);color:#f3e2c6}
 .ks-guest{margin:4px 0 0;font-family:var(--script);font-size:clamp(2.6rem,11vw,3.6rem);line-height:1.2;color:#fbeedb;overflow-wrap:anywhere}
