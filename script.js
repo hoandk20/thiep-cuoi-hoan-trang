@@ -362,7 +362,6 @@
     op.classList.add('open');           // mờ dần thẳng vào trang (bỏ màn cổng đỏ + pháo hoa)
     document.body.classList.remove('locked');
     setTimeout(() => op.classList.add('gone'), 2400);
-    setTimeout(showLetter, 1100);       // lá thư mời hiện dạng popup khi vào trang
   }
   /* ---- Lá thư mời dạng popup ---- */
   const pop = $('#letter');
@@ -378,8 +377,9 @@
     setTimeout(() => { pop.hidden = true; pop.classList.remove('closing'); }, 650);
   }
   if (pop) {
-    pop.addEventListener('click', e => { if (e.target === pop || e.target.closest('.lt-close')) hideLetter(); });
-    addEventListener('keydown', e => { if (e.key === 'Escape') hideLetter(); });
+    // lá thư mời hiện đầu tiên khi tải trang; chỉ đóng bằng nút ✕
+    pop.querySelector('.lt-close').addEventListener('click', hideLetter);
+    showLetter();
   }
   // chạm phong bì → diễn hoạt rồi vào trang; lá thư nằm sẵn ở đầu trang
   function openCard() {
