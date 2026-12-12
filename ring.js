@@ -1,8 +1,8 @@
 /* =========================================================
    Nhẫn cưới bay theo thanh cuộn + lịch tháng cưới
    - Lịch tháng 12 được chèn ngay dưới ô ngày cưới
-   - Nhẫn bay giữa các "điểm dừng"; khi tới lịch, nhẫn bay vòng
-     quanh ngày 27 rồi 28 và khoanh tròn lại hai ngày đó
+   - Nhẫn bay giữa các "điểm dừng"; khi tới lịch, nhẫn
+     phóng to, vẽ vành vàng ôm hai ngày cưới rồi đậu lên đỉnh vành
    ========================================================= */
 (() => {
   const W = window.WEDDING;
@@ -20,7 +20,7 @@
   for (let d = 1; d <= nDays; d++) {
     const mk = marked.includes(d);
     cells += `<div class="cal-d${mk ? ' cal-mk' : ''}${(first + d - 1) % 7 === 0 ? ' cal-sun' : ''}" ${mk ? `data-day="${d}"` : ''}>
-      <span>${d}</span>${mk ? '<svg class="cal-mark" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M50 6C76 4 95 24 94 50C93 77 72 95 48 94C22 93 5 73 6 49C7 25 27 7 54 7"/></svg>' : ''}
+      <span>${d}</span>
     </div>`;
   }
   const cal = document.createElement('div');
@@ -29,6 +29,29 @@
     <p class="cal-note">♥ ${marked.join(' & ')} . ${String(M + 1).padStart(2, '0')} — ngày chung đôi</p>`;
   const days = $('#days');
   if (days) days.insertAdjacentElement('afterend', cal);
+  // vành vàng hình bầu dục ôm các ngày cưới — được vẽ bởi viên kim cương
+  const grid = cal.querySelector('.cal-grid');
+  const NS = 'http://www.w3.org/2000/svg';
+  const band = document.createElementNS(NS, 'svg');
+  band.setAttribute('class', 'cal-band'); band.setAttribute('aria-hidden', 'true');
+  band.innerHTML = `<defs><linearGradient id="bandGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8862f"/><stop offset=".3" stop-color="#f7e3a8"/><stop offset=".55" stop-color="#d4a548"/><stop offset=".8" stop-color="#fff6d8"/><stop offset="1" stop-color="#a8792a"/></linearGradient></defs>
+    <path class="bd-glow" pathLength="1"/><path class="bd" pathLength="1"/><path class="bd-shine" pathLength="1"/>`;
+  grid.appendChild(band);
+  const bandPaths = [...band.querySelectorAll('path')];
+  function bandGeom() {
+    const g = grid.getBoundingClientRect();
+    const rs = marked.map(d => $(`.cal-d[data-day="${d}"]`).getBoundingClientRect());
+    const x1 = Math.min(...rs.map(r => r.left)), x2 = Math.max(...rs.map(r => r.right));
+    const y1 = Math.min(...rs.map(r => r.top)), y2 = Math.max(...rs.map(r => r.bottom));
+    const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, rx = (x2 - x1) / 2 + 6, ry = (y2 - y1) / 2 + 2;
+    return { cx, cy, rx, ry, gx: g.left, gy: g.top, gw: g.width, gh: g.height };
+  }
+  function drawBand(G) {
+    band.setAttribute('width', G.gw); band.setAttribute('height', G.gh);
+    const cx = G.cx - G.gx, cy = G.cy - G.gy;
+    const d = `M${cx} ${cy - G.ry}A${G.rx} ${G.ry} 0 1 1 ${cx} ${cy + G.ry}A${G.rx} ${G.ry} 0 1 1 ${cx} ${cy - G.ry}`;
+    bandPaths.forEach(p => p.setAttribute('d', d));
+  }
 
   /* ---------- 2. Chiếc nhẫn ---------- */
   const ring = document.createElement('div');
@@ -64,21 +87,30 @@
   document.body.appendChild(ring);
 
   /* ---------- 3. Các điểm dừng ---------- */
-  // type: 'sit' = đậu tại chỗ, 'orbit' = bay vòng quanh rồi khoanh tròn
+  // type: 'sit' = đậu tại chỗ, 'band' = phóng to, vẽ vành vàng ôm ngày cưới rồi đậu lên đỉnh vành
   const stops = [
     { el: () => $('.hero .xi-badge'), type: 'sit', dy: -62 },
-    ...marked.map(d => ({ el: () => $(`.cal-d[data-day="${d}"]`), type: 'orbit', mark: () => $(`.cal-d[data-day="${d}"] .cal-mark path`) })),
+    { el: () => $(`.cal-d[data-day="${marked[0]}"]`), type: 'band' },
     { el: () => $('#events .map-card'), type: 'sit', dy: -10 },
     { el: () => $('.footer .huge'), type: 'sit', dy: -58 }
   ];
-  const HOLD = 0.16;                 // phần màn hình nhẫn "dừng" tại mỗi điểm
+  const HOLD = 0.16;
+  const BIG = 1.4;                  // nhẫn phóng to khi đậu trên vành
+  const DRAW = 1.05;                 // cỡ nhẫn khi đang vẽ vành
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const io = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-  const drawn = new Map();           // độ khoanh lớn nhất đã đạt ở mỗi ngày
+  const outBack = p => { const c = 1.6; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+  let drawn = 0;                     // phần vành vàng đã vẽ (0..1)
 
   function center(el) {
     const r = el.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, docY: r.top + r.height / 2 + scrollY };
+  }
+  const perch = G => ({ x: G.cx, y: G.cy - G.ry - ring.offsetHeight * BIG * .36 });   // vị trí đậu trên đỉnh vành
+  function setDrawn(p) {
+    drawn = Math.max(drawn, p);
+    bandPaths.forEach(el => el.style.strokeDashoffset = 1 - drawn);
+    cal.classList.toggle('band-done', drawn > .98);
   }
 
   let ticking = false;
@@ -86,50 +118,46 @@
     ticking = false;
     const opening = $('#opening'), lb = $('#lightbox');
     const hidden = (opening && !opening.classList.contains('gone')) || (lb && !lb.hidden);
+    const G = bandGeom(); drawBand(G);
     const pts = stops.map(s => { const el = s.el(); return el ? { s, el, ...center(el) } : null; }).filter(Boolean);
-    pts.forEach(P => { if (P.s.type === 'orbit') P.docY -= innerHeight * .3; P.h = P.s.type === 'orbit' ? innerHeight * .075 : innerHeight * HOLD; });
     if (hidden || pts.length < 2) { ring.style.opacity = 0; return; }
-
-    const vh = innerHeight, focus = scrollY + vh * .5, hold = vh * HOLD;
-    // các điểm cùng hàng (27 & 28) được giãn ra theo thanh cuộn để nhẫn khoanh lần lượt
-    for (let k = 1; k < pts.length; k++) pts[k].docY = Math.max(pts[k].docY, pts[k - 1].docY + pts[k - 1].h + pts[k].h + vh * .01);
-    // cuộn nhanh qua lịch: vẫn khoanh trọn những ngày đã đi qua
+    const vh = innerHeight, focus = scrollY + vh * .5;
     pts.forEach(P => {
-      if (P.s.type !== 'orbit' || focus < P.docY + P.h) return;
-      const path = P.s.mark && P.s.mark();
-      if (path && (drawn.get(path) || 0) < 1) { drawn.set(path, 1); path.style.strokeDashoffset = 0; path.closest('.cal-d').classList.add('done'); }
+      if (P.s.type === 'band') { P.docY -= vh * .24; P.h = vh * .14; const pp = perch(G); P.ax = pp.x; P.ay = pp.y; P.sc = BIG;
+        P.inX = G.cx; P.inY = G.cy - G.ry - ring.offsetHeight * DRAW * .32; P.inSc = DRAW; }
+      else { P.h = vh * HOLD; P.ax = P.x; P.ay = P.y + (P.s.dy || 0); P.sc = 1; }
     });
+    // cuộn nhanh qua lịch: vành vẫn được vẽ trọn
+    pts.forEach(P => { if (P.s.type === 'band' && focus >= P.docY + P.h) setDrawn(1); });
+
     let x, y, rot = 0, scale = 1;
     const last = pts[pts.length - 1];
-    if (focus <= pts[0].docY) { x = pts[0].x; y = pts[0].y + (pts[0].s.dy || 0); }
-    else if (focus >= last.docY) { x = last.x; y = last.y + (last.s.dy || 0); }
+    if (focus <= pts[0].docY) { x = pts[0].ax; y = pts[0].ay; scale = pts[0].sc; }
+    else if (focus >= last.docY) { x = last.ax; y = last.ay; scale = last.sc; }
     else {
       let i = 0; while (i < pts.length - 1 && pts[i + 1].docY < focus) i++;
       const A = pts[i], B = pts[i + 1];
       const near = Math.abs(focus - A.docY) < A.h ? A : Math.abs(focus - B.docY) < B.h ? B : null;
-      if (near) {
-        // đang dừng tại một điểm
+      if (near && near.s.type === 'band') {
+        // viên kim cương lướt quanh hai ngày, vẽ vành vàng, rồi đậu lên đỉnh vành
         const q = clamp((focus - (near.docY - near.h)) / (2 * near.h));
-        if (near.s.type === 'orbit') {
-          const r = near.w * .62, a = -Math.PI / 2 + io(q) * Math.PI * 2;
-          x = near.x + Math.cos(a) * r; y = near.y + Math.sin(a) * r;
-          rot = Math.sin(io(q) * Math.PI * 2) * 14; scale = .62;
-          const path = near.s.mark && near.s.mark();
-          if (path) {
-            const p = Math.max(drawn.get(path) || 0, io(q));
-            drawn.set(path, p); path.style.strokeDashoffset = 1 - p;
-            path.closest('.cal-d').classList.toggle('done', p > .98);
-          }
-        } else { x = near.x; y = near.y + (near.s.dy || 0); }
-      } else {
-        // bay giữa hai điểm, theo đường vòng cung, vừa bay vừa xoay
+        const drawQ = clamp(q / .78), a = -Math.PI / 2 + io(drawQ) * Math.PI * 2;
+        const ex = G.cx + Math.cos(a) * G.rx, ey = G.cy + Math.sin(a) * G.ry;
+        setDrawn(io(drawQ));
+        const pp = perch(G), k = outBack(clamp((q - .78) / .22));
+        const gemOff = ring.offsetHeight * DRAW * .32;   // đưa đầu viên kim cương chạm vào nét vẽ
+        x = ex + (pp.x - ex) * k; y = (ey - gemOff) + (pp.y - (ey - gemOff)) * k;
+        rot = (1 - k) * Math.cos(a) * 18; scale = DRAW + (BIG - DRAW) * clamp(k);
+      } else if (near) { x = near.ax; y = near.ay; scale = near.sc; }
+      else {
+        // bay giữa hai điểm theo vòng cung, nghiêng nhẹ
         const aY = A.docY + A.h, bY = B.docY - B.h;
         const p = io(clamp((focus - aY) / Math.max(1, bY - aY)));
-        const ax = A.x, ay = A.y + (A.s.type === 'orbit' ? -A.w * .62 : (A.s.dy || 0));
-        const bx = B.x, by = B.y + (B.s.type === 'orbit' ? -B.w * .62 : (B.s.dy || 0));
         const arc = Math.sin(Math.PI * p) * Math.min(140, innerWidth * .28) * (i % 2 ? -1 : 1);
-        x = ax + (bx - ax) * p + arc; y = ay + (by - ay) * p;
-        rot = Math.sin(p * Math.PI * 2) * 22 * (i % 2 ? -1 : 1); scale = A.s.type === 'orbit' || B.s.type === 'orbit' ? 1 - .38 * (B.s.type === 'orbit' ? p : 1 - p) : 1;
+        const bx = B.inX ?? B.ax, by = B.inY ?? B.ay, bs = B.inSc ?? B.sc;
+        x = A.ax + (bx - A.ax) * p + arc; y = A.ay + (by - A.ay) * p;
+        rot = Math.sin(p * Math.PI * 2) * 22 * (i % 2 ? -1 : 1);
+        scale = A.sc + (bs - A.sc) * p;
       }
     }
     ring.style.opacity = 1;

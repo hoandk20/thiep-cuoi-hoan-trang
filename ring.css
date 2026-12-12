@@ -8,12 +8,23 @@
 .cal-d{position:relative;aspect-ratio:1;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:1rem;color:#3a2a2a}
 .cal-d.cal-sun{color:#b3203c}
 .cal-mk span{font-weight:700;color:#7a1c30;font-size:1.15rem;position:relative;z-index:1;transition:color .4s}
-.cal-mark{position:absolute;inset:-8%;width:116%;height:116%;overflow:visible;pointer-events:none}
-.cal-mark path{fill:none;stroke:#c33a55;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-.cal-mk.done::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(247,227,168,.75),rgba(247,227,168,0) 70%);animation:calGlow 2.4s ease-in-out infinite}
-.cal-mk.done::after{content:"♥";position:absolute;right:-2px;top:-4px;font-size:.7rem;color:#e04a66;animation:calPop .5s cubic-bezier(.34,1.56,.64,1)}
+/* vành vàng ôm các ngày cưới */
+.cal-band{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:2}
+.cal-band path{fill:none;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round}
+.cal-band .bd{stroke:url(#bandGold);stroke-width:4.5}
+.cal-band .bd-glow{stroke:rgba(247,227,168,.55);stroke-width:11;filter:blur(3px)}
+.cal-band .bd-shine{stroke:#fff;stroke-width:1.4;opacity:.7}
+.band-done .cal-band .bd-shine{stroke-dasharray:.1 .9;animation:bandSweep 2.4s linear infinite}
+@keyframes bandSweep{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.cal-mk span{transition:color .6s,text-shadow .6s}
+.cal-d:not(.cal-mk){transition:opacity 1s}
+.band-done .cal-d:not(.cal-mk){opacity:.32}
+.band-done .cal-mk span{font-weight:700;transform:scale(1.12);display:inline-block}
+.band-done .cal-mk span{background:linear-gradient(110deg,#7a4a0e,#b8862f 40%,#f3d88c 50%,#b8862f 60%,#7a4a0e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+  background-size:200% 100%;animation:goldText 3s linear infinite}
+@keyframes goldText{to{background-position:-200% 0}}
+.band-done .cal-mk::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(247,227,168,.6),rgba(247,227,168,0) 70%);animation:calGlow 2.4s ease-in-out infinite}
 @keyframes calGlow{50%{transform:scale(1.15);opacity:.6}}
-@keyframes calPop{from{transform:scale(0)}}
 .cal-note{margin-top:10px;font-size:.85rem;color:#8a7470;font-style:italic}
 
 /* ---------- Nhẫn bay ---------- */

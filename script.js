@@ -272,11 +272,7 @@
   })();
 
   /* ---- Active nav ---- */
-  const links = $$('.topnav a');
-  const navIo = new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  $$('main section[id]').forEach(s => navIo.observe(s));
+
 
   /* ---- Music ---- */
   const audio = $('#bgm'), mBtn = $('#musicBtn');
