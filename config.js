@@ -34,6 +34,14 @@ window.WEDDING = {
   couplePhoto: "images/couple.jpg",        // ảnh mục "Cô Dâu & Chú Rể" và ảnh polaroid
   quotePhoto: "images/album-08.jpg",       // ảnh nền dải trích dẫn
   footerPhoto: "images/album-05.jpg",      // ảnh nền cuối trang
+  // Điểm lấy nét của từng ảnh "ngang% dọc%" — giữ đầu/mặt cô dâu chú rể luôn trong khung khi ảnh bị cắt.
+  // Số dọc càng nhỏ → khung càng dịch lên phía đầu. Ảnh không có ở đây dùng mặc định "50% 20%".
+  photoFocus: {
+    "images/album-01.jpg": "50% 18%", "images/album-02.jpg": "45% 22%", "images/album-03.jpg": "50% 18%",
+    "images/album-04.jpg": "50% 20%", "images/album-05.jpg": "65% 25%", "images/album-06.jpg": "50% 20%",
+    "images/album-07.jpg": "45% 24%", "images/album-08.jpg": "45% 22%", "images/album-09.jpg": "50% 20%",
+    "images/album-10.jpg": "40% 15%", "images/couple.jpg": "50% 12%", "images/cover.jpg": "45% 15%"
+  },
   quote: "Hai trái tim, một nhịp đập — từ hôm nay, chúng ta là một nhà.",
 
   // Sự kiện — gộp theo địa điểm: mỗi nhà 1 ô, 1 bản đồ chỉ đường.

@@ -123,8 +123,8 @@ a{color:inherit}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:600px;display:grid;place-items:center;overflow:hidden;color:#fff;text-align:center}
-.hero-bg{position:absolute;inset:-5%;background-size:cover;background-position:center 30%;transform:scale(1.15);animation:kenburns 24s ease-in-out infinite alternate}
-@keyframes kenburns{to{transform:scale(1.02) translate(-1.5%,1%)}}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 20%;transform-origin:50% 15%;transform:scale(1.08);animation:kenburns 24s ease-in-out infinite alternate}
+@keyframes kenburns{to{transform:scale(1)}}
 .hero-overlay{position:absolute;inset:0;background:
   radial-gradient(ellipse at center,rgba(40,5,15,.25),rgba(40,5,15,.75) 80%),
   linear-gradient(180deg,rgba(40,5,15,.2),rgba(40,5,15,.85))}
@@ -182,12 +182,12 @@ a{color:inherit}
 .countdown span{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase}
 
 /* quote band */
-.quote-band{position:relative;padding:130px 20px;text-align:center;color:#fff;background-size:cover;background-position:center;background-attachment:fixed}
+.quote-band{position:relative;padding:130px 20px;text-align:center;color:#fff;background-size:cover;background-position:center 22%}
 .quote-band::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(61,10,22,.7),rgba(61,10,22,.8))}
 .qb-inner{position:relative;max-width:700px;margin:0 auto}
 .qb-mark{font-family:var(--serif);font-size:6rem;line-height:.5;color:var(--gold)}
 .qb-text{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,4vw,2rem);line-height:1.5}
-@media (hover:none){.quote-band{background-attachment:scroll}}
+
 
 /* ---------- Couple ---------- */
 .couple{background:#fff}
@@ -274,7 +274,7 @@ a{color:inherit}
 
 /* ---------- Footer ---------- */
 .footer{position:relative;color:#fff;text-align:center;padding:130px 16px;overflow:hidden}
-.footer-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.35)}
+.footer-bg{position:absolute;inset:0;background-size:cover;background-position:center 25%;filter:brightness(.35)}
 .footer::after{content:"";position:absolute;inset:20px;border:1px solid rgba(247,227,168,.4);pointer-events:none}
 .footer-inner{position:relative}
 .tiny{letter-spacing:.3em;font-size:.8rem;margin-top:10px;opacity:.8}

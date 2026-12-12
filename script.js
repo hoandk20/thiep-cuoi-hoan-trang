@@ -5,17 +5,21 @@
   const get = (path) => path.split('.').reduce((o, k) => (o ? o[k] : undefined), W);
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const url = (s) => encodeURI(s);
+  // điểm lấy nét của ảnh (giữ đầu người trong khung khi ảnh bị cắt)
+  const FOCUS = W.photoFocus || {};
+  const focusOf = (src) => { const k = Object.keys(FOCUS).find(p => decodeURI(src || '').endsWith(p)); return k ? FOCUS[k] : '50% 20%'; };
+  const setBg = (el, src) => { el.style.backgroundImage = `url('${url(src)}')`; el.style.backgroundPosition = focusOf(src); };
 
   /* ---- Bind text & images from config ---- */
   $$('[data-k]').forEach(el => { const v = get(el.dataset.k); if (v !== undefined) el.textContent = v; });
   $$('[data-src-k]').forEach(el => { el.src = url(get(el.dataset.srcK)); });
   const heroSrc = (W.coverPhotoMobile && matchMedia('(max-aspect-ratio: 1/1)').matches) ? W.coverPhotoMobile : W.coverPhoto;
-  $('#heroBg').style.backgroundImage = `url('${url(heroSrc)}')`;
+  setBg($('#heroBg'), heroSrc);
   // Ảnh nền phía dưới chỉ tải khi khách cuộn gần tới (tiết kiệm 4G)
   const lazyBg = [['#quoteBand', W.quotePhoto || W.coverPhoto], ['#footerBg', W.footerPhoto || W.coverPhoto]];
   const bgIo = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
-    en.target.style.backgroundImage = `url('${url(en.target.dataset.bg)}')`; bgIo.unobserve(en.target);
+    setBg(en.target, en.target.dataset.bg); bgIo.unobserve(en.target);
   }), { rootMargin: '600px 0px' });
   lazyBg.forEach(([s, src]) => { const el = $(s); el.dataset.bg = src; bgIo.observe(el); });
 
@@ -561,4 +565,9 @@
     requestAnimationFrame(loop);
   }
   loop();
+  // căn mọi ảnh theo điểm lấy nét (kể cả ảnh thêm sau như polaroid)
+  const fitImg = img => { if (!img.closest('.lightbox')) img.style.objectPosition = focusOf(img.getAttribute('src')); };
+  $$('img').forEach(fitImg);
+  new MutationObserver(ms => ms.forEach(m => m.type === 'attributes' ? fitImg(m.target) : m.addedNodes.forEach(n => n.nodeType === 1 && (n.tagName === 'IMG' ? fitImg(n) : n.querySelectorAll && n.querySelectorAll('img').forEach(fitImg)))))
+    .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['src'] });
 })();
