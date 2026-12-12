@@ -209,31 +209,47 @@
   lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); });
 
   /* ---- Hòm mừng cưới: trái nhà trai, phải nhà gái → bấm mở popup QR ---- */
-  const boxSvg = i => `<svg class="gb-svg" viewBox="0 0 160 150" aria-hidden="true">
+  // hòm đựng tiền mừng: nắp có khe, phong bì + tờ tiền cắm sẵn, ổ khóa vàng phía trước
+  // nhà trai: đỏ rượu đậm + nơ con bướm; nhà gái: hồng phấn + hoa cài góc
+  const BOX = [
+    { top: '#a51d33', bot: '#4e0a17', edge: '#3a0610', mark: '囍', markC: '#7a1c30', env: '#c8102e',
+      deco: g => `<g transform="translate(42 70)"><path d="M0 0L-9 -5C-11 -6 -12 -4 -12 -2V2C-12 4 -11 6 -9 5L0 0L9 5C11 6 12 4 12 2V-2C12 -4 11 -6 9 -5Z" fill="#1c1c24" stroke="${g}" stroke-width="1"/><rect x="-3" y="-3" width="6" height="6" rx="1.5" fill="#2c2c36" stroke="${g}" stroke-width="1"/></g>` },
+    { top: '#f3b3c1', bot: '#c45a74', edge: '#9c3d55', mark: '❤', markC: '#c8102e', env: '#e0577a',
+      deco: g => `<g transform="translate(118 70)">${[0, 72, 144, 216, 288].map(r => `<ellipse rx="4" ry="6.5" cy="-5" transform="rotate(${r})" fill="#fff4f6" stroke="#e58aa0" stroke-width=".8"/>`).join('')}<circle r="3" fill="${g}"/></g>` }
+  ];
+  const boxSvg = i => { const B = BOX[i % 2], G = `url(#gbGold${i})`; return `<svg class="gb-svg" viewBox="0 0 160 160" aria-hidden="true">
       <defs>
-        <linearGradient id="gbRed${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3203c"/><stop offset="1" stop-color="#6e1222"/></linearGradient>
+        <linearGradient id="gbRed${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${B.top}"/><stop offset="1" stop-color="${B.bot}"/></linearGradient>
         <linearGradient id="gbGold${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8792a"/><stop offset=".35" stop-color="#f7e3a8"/><stop offset=".6" stop-color="#d4a548"/><stop offset="1" stop-color="#a8792a"/></linearGradient>
       </defs>
-      <ellipse cx="80" cy="142" rx="62" ry="6" fill="rgba(90,20,30,.18)"/>
+      <ellipse cx="80" cy="153" rx="62" ry="6" fill="rgba(90,20,30,.18)"/>
+      <g class="gb-heart"><path d="M80 20C74 15 70 12 70 8C70 5 72.5 3 75 3C77 3 78.5 4 80 6C81.5 4 83 3 85 3C87.5 3 90 5 90 8C90 12 86 15 80 20Z" fill="#c8102e"/></g>
+      <g class="gb-money">
+        <g class="gb-bill"><rect x="54" y="18" width="34" height="30" rx="1.5" transform="rotate(-10 71 33)" fill="#b9d4b2" stroke="#6f9a68" stroke-width=".8"/>
+          <circle cx="68" cy="32" r="6" fill="none" stroke="#6f9a68" stroke-width=".8" transform="rotate(-10 71 33)"/></g>
+        <g class="gb-env"><rect x="66" y="16" width="38" height="34" rx="2" fill="${B.env}" stroke="${G}" stroke-width="1.2"/>
+          <path d="M66 18L85 30L104 18" fill="none" stroke="${G}" stroke-width="1.2"/>
+          <text x="85" y="40" text-anchor="middle" font-size="10" font-family="serif" fill="#f7e3a8">囍</text></g>
+      </g>
       <g class="gb-body">
-        <rect x="22" y="62" width="116" height="76" rx="6" fill="url(#gbRed${i})" stroke="#5a0e1c" stroke-width="1.2"/>
-        <rect x="30" y="70" width="100" height="60" rx="3" fill="none" stroke="url(#gbGold${i})" stroke-width="1.6"/>
-        <path d="M30 78H38V70M122 70V78H130M30 122H38V130M122 130V122H130" fill="none" stroke="url(#gbGold${i})" stroke-width="1.6"/>
-        <circle cx="80" cy="100" r="19" fill="url(#gbGold${i})"/>
-        <text x="80" y="108" text-anchor="middle" font-size="22" font-family="serif" fill="#7a1c30">囍</text>
-        <rect x="18" y="132" width="124" height="7" rx="2" fill="url(#gbGold${i})"/>
+        <rect x="22" y="56" width="116" height="92" rx="6" fill="url(#gbRed${i})" stroke="${B.edge}" stroke-width="1.2"/>
+        <rect x="30" y="64" width="100" height="76" rx="3" fill="none" stroke="${G}" stroke-width="1.4"/>
+        <path d="M30 72H38V64M122 64V72H130M30 132H38V140M122 140V132H130" fill="none" stroke="${G}" stroke-width="1.4"/>
+        <circle cx="80" cy="88" r="17" fill="${G}"/>
+        <text x="80" y="95.5" text-anchor="middle" font-size="20" font-family="serif" fill="${B.markC}">${B.mark}</text>
+        <path d="M74.5 124V119.5C74.5 114.5 85.5 114.5 85.5 119.5V124" fill="none" stroke="${G}" stroke-width="2.4"/>
+        <rect x="71" y="123" width="18" height="13" rx="2.5" fill="${G}" stroke="#a8792a" stroke-width=".8"/>
+        <circle cx="80" cy="128.5" r="1.8" fill="#5a3a10"/><rect x="79.3" y="128.5" width="1.4" height="4" fill="#5a3a10"/>
+        ${B.deco(G)}
       </g>
       <g class="gb-lid">
-        <rect x="16" y="44" width="128" height="20" rx="5" fill="url(#gbRed${i})" stroke="#5a0e1c" stroke-width="1.2"/>
-        <rect x="16" y="58" width="128" height="6" rx="2" fill="url(#gbGold${i})"/>
-        <rect x="56" y="49" width="48" height="5" rx="2.5" fill="#3d0a16"/>
-        <path d="M70 44C64 30 50 30 52 38C54 44 66 44 80 44C94 44 106 44 108 38C110 30 96 30 90 44" fill="url(#gbGold${i})" stroke="#a8792a" stroke-width=".8"/>
-        <circle cx="80" cy="42" r="5" fill="url(#gbGold${i})" stroke="#a8792a" stroke-width=".8"/>
+        <rect x="16" y="42" width="128" height="16" rx="4" fill="url(#gbRed${i})" stroke="${B.edge}" stroke-width="1.2"/>
+        <rect x="16" y="54" width="128" height="5" rx="2" fill="${G}"/>
+        <rect x="50" y="45" width="60" height="5" rx="2.5" fill="#1a0306"/>
       </g>
-      <g class="gb-heart"><path d="M80 34C74 29 70 26 70 22C70 19 72.5 17 75 17C77 17 78.5 18 80 20C81.5 18 83 17 85 17C87.5 17 90 19 90 22C90 26 86 29 80 34Z" fill="#c8102e"/></g>
-    </svg>`;
+    </svg>`; };
   $('#giftGrid').innerHTML = W.gifts.map((g, i) => `
-    <button type="button" class="gift-box reveal ${i ? 'from-right' : 'from-left'}" data-i="${i}" aria-label="Mở mã QR ${esc(g.side || g.who)}">
+    <button type="button" class="gift-box ${i ? 'gb-bride from-right' : 'gb-groom from-left'} reveal" data-i="${i}" aria-label="Mở mã QR ${esc(g.side || g.who)}">
       ${boxSvg(i)}
       <span class="gb-side">${esc(g.side || g.who)}</span>
       <span class="gb-hint">Chạm để mở</span>

@@ -698,3 +698,19 @@ body.pop-lock{position:fixed;left:0;right:0;width:100%}
 .qr-close{position:absolute;top:12px;right:12px;z-index:2;width:32px;height:32px;border-radius:50%;border:1px solid rgba(212,165,72,.6);background:#fff;color:#7a1c30;cursor:pointer;display:grid;place-items:center;font-size:.9rem}
 .qr-close:focus:not(:focus-visible){outline:none}
 .toast{z-index:400}
+/* phân biệt 2 hòm */
+.gift-box.gb-groom{background:linear-gradient(180deg,#fff,#fbf3ea);border-color:#d9b98a}
+.gift-box.gb-groom .gb-side{color:#6e1222}
+.gift-box.gb-bride{background:linear-gradient(180deg,#fff,#fdeff2);border-color:#f0c3cf}
+.gift-box.gb-bride::before{border-color:rgba(228,138,160,.45)}
+.gift-box.gb-bride .gb-side{color:#c2416a}
+.gift-box.gb-bride .gb-hint{color:#c77a92}
+.gb-heart{transform-origin:50% 100%}
+/* hòm đựng tiền: phong bì + tờ tiền tụt xuống khe khi chạm */
+.gift-box:hover .gb-lid,.gift-box.opening .gb-lid{transform:none}
+.gb-money{transition:transform .45s cubic-bezier(.5,0,.6,1),opacity .45s}
+.gb-bill{transform-box:fill-box;transform-origin:50% 100%;animation:billWave 3s ease-in-out infinite}
+@keyframes billWave{50%{transform:rotate(-4deg)}}
+.gift-box:hover .gb-money,.gift-box.opening .gb-money{transform:translateY(26px)}
+.gift-box.opening .gb-money{opacity:0}
+.gift-box:hover .gb-heart,.gift-box.opening .gb-heart{opacity:1;transform:translateY(-4px)}
