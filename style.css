@@ -572,5 +572,5 @@ body:has(#opening:not(.kiss):not(.open):not(.gone)) #fx{opacity:0}
 #opening.open .door{display:none}
 
 /* tên khách trong lá thư: bỏ highlight, phóng to – thu nhỏ nhẹ nhàng */
-.letter-paper .guest-mark,.letter-paper .lt-to .guest-mark{background:none;padding:0 .08em;display:inline-block;transform-origin:50% 60%;animation:guestPulse 2.2s ease-in-out infinite}
+.letter-paper .guest-mark,.letter-paper .lt-to .guest-mark{background:none;padding:0 .08em;display:inline-block;text-indent:0;transform-origin:50% 60%;animation:guestPulse 2.2s ease-in-out infinite}
 @keyframes guestPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
