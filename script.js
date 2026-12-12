@@ -97,23 +97,36 @@
       <span class="map-chip">🗺️ Mở bản đồ</span></a>`;
   }
 
-  /* ---- Sự kiện: mỗi địa điểm 1 ô, lịch cả 2 ngày + 1 bản đồ ---- */
-  $('#eventDays').innerHTML = `<div class="event-grid venues">${W.venues.map(v => `
-    <article class="event-card venue reveal">
-      <div class="event-icon">${v.icon || '💍'}</div>
-      <h3 class="gold-text">${esc(v.name)}</h3>
-      <p class="event-side">${esc(v.address)}</p>
-      <ul class="schedule">
-        ${v.schedule.map(s => `
-        <li>
-          <span class="sc-date"><b>${esc(s.date)}</b><small>${esc(s.day)}</small></span>
-          <span class="sc-time">${esc(s.time)}</span>
-          <span class="sc-title">${esc(s.title)}</span>
+  /* ---- Sự kiện: 1 thẻ lịch trình gộp chung (theo ngày giờ) + bản đồ tách riêng 2 nhà ---- */
+  const groups = [];
+  W.venues.forEach(v => v.schedule.forEach(s => {
+    const key = s.date + '|' + s.time;
+    let g = groups.find(x => x.key === key);
+    if (!g) groups.push(g = { key, date: s.date, day: s.day, time: s.time, items: [] });
+    g.items.push({ who: v.name, icon: v.icon || '💍', title: s.title });
+  }));
+  $('#eventDays').innerHTML = `
+    <article class="event-card agenda reveal">
+      <ul class="ag-list">${groups.map(g => `
+        <li class="ag-row">
+          <div class="ag-when">
+            <span class="sc-date"><b>${esc(g.date)}</b><small>${esc(g.day)}</small></span>
+            <span class="sc-time">${esc(g.time)}</span>
+          </div>
+          <div class="ag-items">${g.items.map(it => `
+            <p class="ag-item"><span class="ag-who">${it.icon} ${esc(it.who)}</span><span class="ag-title">${esc(it.title)}</span></p>`).join('')}
+          </div>
         </li>`).join('')}
       </ul>
-      ${miniMap(v)}
-      <a class="btn-gold" href="${esc(v.map)}" target="_blank" rel="noopener">📍 Chỉ đường</a>
-    </article>`).join('')}</div>`;
+    </article>
+    <div class="event-grid venues">${W.venues.map(v => `
+      <article class="event-card venue reveal">
+        <h3 class="gold-text">${esc(v.name)}</h3>
+        <p class="event-side">${esc(v.address)}</p>
+        ${miniMap(v)}
+        <a class="btn-gold" href="${esc(v.map)}" target="_blank" rel="noopener">📍 Chỉ đường</a>
+      </article>`).join('')}
+    </div>`;
 
   /* ---- Album + lightbox ---- */
   // Album dạng trình chiếu: ảnh giữa to, hai bên nhỏ dần phía sau, tự động trượt
