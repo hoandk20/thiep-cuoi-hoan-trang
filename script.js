@@ -368,7 +368,7 @@
   const pop = $('#letter');
   function showLetter() {
     if (!pop || !pop.hidden) return;
-    pop.hidden = false; document.body.classList.add('pop-open');
+    pop.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => pop.classList.add('show')));
   }
   function hideLetter() {

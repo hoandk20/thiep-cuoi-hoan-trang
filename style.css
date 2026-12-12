@@ -665,3 +665,7 @@ body.pop-open{overflow:hidden}
 .letter-paper .guest-mark,.letter-paper .lt-to .guest-mark{margin:0 .18em}
 .letter-paper .lt-to .guest-mark{margin:0 .04em 0 .18em}
 .lt-close:focus:not(:focus-visible){outline:none}
+/* popup thư: vẫn lướt được trang phía sau (nền không chặn thao tác vuốt), chỉ lá thư nhận chạm */
+body.pop-open{overflow:visible}
+.letter-pop{pointer-events:none;overscroll-behavior:auto;background:rgba(40,8,16,.45);-webkit-backdrop-filter:none;backdrop-filter:none}
+.letter-pop .letter-paper{pointer-events:auto}
