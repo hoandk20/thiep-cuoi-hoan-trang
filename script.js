@@ -362,7 +362,7 @@
     op.classList.add('open');           // mờ dần thẳng vào trang (bỏ màn cổng đỏ + pháo hoa)
     document.body.classList.remove('locked');
     setTimeout(() => op.classList.add('gone'), 2400);
-    setTimeout(showLetter, 1400);       // lá thư mời hiện popup sau khi mở phong bì + animation chạy xong
+    showLetter();                       // animation xong là hiện popup thư mời ngay, không đợi trang hiện
   }
   /* ---- Lá thư mời dạng popup ---- */
   const pop = $('#letter');
