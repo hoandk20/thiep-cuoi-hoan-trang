@@ -29,8 +29,8 @@ window.WEDDING = {
   ],
 
   // Ảnh cưới (thư mục /images)
-  coverPhoto: "images/cover.jpg",          // ảnh nền đầu trang trên máy tính
-  coverPhotoMobile: "images/album-09.jpg", // ảnh nền đầu trang trên điện thoại
+  heroPhoto: "images/cover.jpg",           // ảnh rút ra từ phong bì ở đầu trang
+  coverPhoto: "images/cover.jpg",          // ảnh dự phòng
   couplePhoto: "images/couple.jpg",        // ảnh mục "Cô Dâu & Chú Rể" và ảnh polaroid
   quotePhoto: "images/album-08.jpg",       // ảnh nền dải trích dẫn
   footerPhoto: "images/album-05.jpg",      // ảnh nền cuối trang

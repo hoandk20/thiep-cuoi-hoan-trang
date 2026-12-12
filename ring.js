@@ -89,7 +89,7 @@
   /* ---------- 3. Các điểm dừng ---------- */
   // type: 'sit' = đậu tại chỗ, 'band' = phóng to, vẽ vành vàng ôm ngày cưới rồi đậu lên đỉnh vành
   const stops = [
-    { el: () => $('.hero .xi-badge'), type: 'sit', dy: -46 },
+    { el: () => $('.hero .hs-seal'), type: 'sit', dy: -50 },
     { el: () => $(`.cal-d[data-day="${marked[0]}"]`), type: 'band' },
     { el: () => $('#events .map-card'), type: 'sit', dy: -10 },
     { el: () => $('.footer .huge'), type: 'sit', dy: -58 }

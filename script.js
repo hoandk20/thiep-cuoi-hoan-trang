@@ -13,8 +13,7 @@
   /* ---- Bind text & images from config ---- */
   $$('[data-k]').forEach(el => { const v = get(el.dataset.k); if (v !== undefined) el.textContent = v; });
   $$('[data-src-k]').forEach(el => { el.src = url(get(el.dataset.srcK)); });
-  const heroSrc = (W.coverPhotoMobile && matchMedia('(max-aspect-ratio: 1/1)').matches) ? W.coverPhotoMobile : W.coverPhoto;
-  setBg($('#heroBg'), heroSrc);
+  $('#heroPhoto').src = url(W.heroPhoto || W.coverPhoto);   // ảnh rút ra từ phong bì đầu trang
   // Ảnh nền phía dưới chỉ tải khi khách cuộn gần tới (tiết kiệm 4G)
   const lazyBg = [['#quoteBand', W.quotePhoto || W.coverPhoto], ['#footerBg', W.footerPhoto || W.coverPhoto]];
   const bgIo = new IntersectionObserver(es => es.forEach(en => {
@@ -28,7 +27,6 @@
   const guestParam = (new URLSearchParams(location.search).get('to') || '').trim().slice(0, 60);
   const guest = guestParam || 'Bạn';
   $('#guestName').textContent = guest;
-  $('#heroGuest').textContent = guest;
   $('#letterGuest').textContent = guest;
   $('#letterGuest2').textContent = guestParam || 'bạn';
   if (guestParam) document.title = `Thiệp mời gửi ${guestParam} · ${W.groom.shortName} & ${W.bride.shortName}`;
