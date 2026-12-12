@@ -32,7 +32,7 @@
 .drawn .cal-pen path{animation:penDraw 1s cubic-bezier(.5,.1,.4,1) calc(.3s + var(--i) * 1s) forwards}
 @keyframes penDraw{from{opacity:.9}to{stroke-dashoffset:0;opacity:.9}}
 .cal-mk span{transition:color .6s .3s}
-.drawn .cal-mk span{color:#c8102e}
-.cal-d:not(.cal-mk){transition:opacity 1s 1.8s}
-.drawn .cal-d:not(.cal-mk){opacity:.45}
+.drawn .cal-hl span{color:#c8102e}
+.cal-d:not(.cal-hl){transition:opacity 1s 1.3s}
+.drawn .cal-d:not(.cal-hl){opacity:.45}
 @media (prefers-reduced-motion:reduce){.cal-pen path{animation:none!important;stroke-dashoffset:0;opacity:.9}}

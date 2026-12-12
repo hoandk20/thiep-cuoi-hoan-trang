@@ -40,8 +40,10 @@
     'M51 93C31 78 5 61 6 35C7 15 29 6 43 19C47 23 49 27 50 31C52 21 61 7 77 8C95 10 98 31 92 47C85 66 67 80 47 95C45 97 43 91 46 87',
     'M49 94C69 79 95 62 94 36C93 15 71 6 57 18C53 22 51 26 50 30C48 21 39 8 23 9C5 11 2 32 8 48C15 67 33 81 53 95C55 97 57 91 54 87'
   ];
-  marked.forEach((d, i) => {
+  // chỉ khoanh ngày cưới chính (ngày cuối – 28)
+  marked.slice(-1).forEach((d, i) => {
     const c = $(`.cal-d[data-day="${d}"]`, cal); if (!c) return;
+    c.classList.add('cal-hl');
     c.insertAdjacentHTML('beforeend', `<svg class="cal-pen" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="--i:${i}">
       <path pathLength="1" d="${loops[i % loops.length]}"/></svg>`);
   });
