@@ -28,11 +28,12 @@ window.WEDDING = {
     { weekday: "Thứ Hai", day: "28", month: "Tháng 12 · 2026", lunar: "Ngày 20 tháng 11 năm Bính Ngọ" }
   ],
 
-  // Ảnh: chỉ dùng ảnh chung của hai người
-  coverPhoto: "images/cover.jpg",     // ảnh nền đầu trang
-  couplePhoto: "images/couple.jpg",   // ảnh ở mục "Cô Dâu & Chú Rể"
-  quotePhoto: "images/album-07.jpg",  // ảnh nền dải trích dẫn
-  footerPhoto: "images/album-08.jpg", // ảnh nền cuối trang
+  // Ảnh cưới (thư mục /images)
+  coverPhoto: "images/cover.jpg",          // ảnh nền đầu trang trên máy tính
+  coverPhotoMobile: "images/album-09.jpg", // ảnh nền đầu trang trên điện thoại
+  couplePhoto: "images/couple.jpg",        // ảnh mục "Cô Dâu & Chú Rể" và ảnh polaroid
+  quotePhoto: "images/album-08.jpg",       // ảnh nền dải trích dẫn
+  footerPhoto: "images/album-05.jpg",      // ảnh nền cuối trang
   quote: "Hai trái tim, một nhịp đập — từ hôm nay, chúng ta là một nhà.",
 
   // Sự kiện — gộp theo địa điểm: mỗi nhà 1 ô, 1 bản đồ chỉ đường.
@@ -60,10 +61,10 @@ window.WEDDING = {
 
   // Chuyện tình yêu (sửa nội dung, thêm/bớt tuỳ ý)
   story: [
-    { date: "Lần đầu gặp gỡ", title: "Duyên phận bắt đầu", text: "Giữa bao nhiêu người, chúng mình đã tìm thấy nhau — một khởi đầu thật giản dị mà đáng nhớ.", photo: "images/album-02.jpg" },
-    { date: "Thương nhau", title: "Những ngày bên nhau", text: "Cùng nhau đi qua bao kỷ niệm, những niềm vui nhỏ bé mỗi ngày khiến tình yêu thêm lớn dần.", photo: "images/album-03.jpg" },
-    { date: "Lời hứa", title: "Em đồng ý", text: "Một lời hỏi, một cái gật đầu — và chúng mình quyết định cùng nhau viết tiếp câu chuyện.", photo: "images/album-05.jpg" },
-    { date: "27 & 28 . 12 . 2026", title: "Về chung một nhà", text: "Ngày chúng mình chính thức nắm tay nhau trước hai họ, hứa hẹn yêu thương trọn đời.", photo: "images/album-01.jpg" }
+    { date: "Lần đầu gặp gỡ", title: "Duyên phận bắt đầu", text: "Giữa bao nhiêu người, chúng mình đã tìm thấy nhau — một khởi đầu thật giản dị mà đáng nhớ.", photo: "images/album-07.jpg" },
+    { date: "Thương nhau", title: "Những ngày bên nhau", text: "Cùng nhau đi qua bao kỷ niệm, những niềm vui nhỏ bé mỗi ngày khiến tình yêu thêm lớn dần.", photo: "images/album-01.jpg" },
+    { date: "Lời hứa", title: "Em đồng ý", text: "Một lời hỏi, một cái gật đầu — và chúng mình quyết định cùng nhau viết tiếp câu chuyện.", photo: "images/album-06.jpg" },
+    { date: "27 & 28 . 12 . 2026", title: "Về chung một nhà", text: "Ngày chúng mình chính thức nắm tay nhau trước hai họ, hứa hẹn yêu thương trọn đời.", photo: "images/album-04.jpg" }
   ],
 
   // (Tuỳ chọn) Toạ độ để hiện bản đồ Google thật trong thẻ sự kiện.
@@ -73,8 +74,8 @@ window.WEDDING = {
 
   // Album ảnh — thêm bao nhiêu ảnh cũng được, chỉ cần đúng đường dẫn
   album: [
-    "images/album-04.jpg", "images/album-06.jpg", "images/album-02.jpg", "images/album-03.jpg",
-    "images/album-05.jpg", "images/album-07.jpg", "images/album-08.jpg", "images/album-01.jpg"
+    "images/album-03.jpg", "images/album-10.jpg", "images/album-04.jpg", "images/album-06.jpg", "images/album-02.jpg",
+    "images/album-09.jpg", "images/album-07.jpg", "images/album-05.jpg", "images/album-08.jpg", "images/album-01.jpg"
   ],
 
   // Hộp mừng cưới (sửa số tài khoản, thay ảnh QR trong /images)

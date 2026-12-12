@@ -9,7 +9,8 @@
   /* ---- Bind text & images from config ---- */
   $$('[data-k]').forEach(el => { const v = get(el.dataset.k); if (v !== undefined) el.textContent = v; });
   $$('[data-src-k]').forEach(el => { el.src = url(get(el.dataset.srcK)); });
-  $('#heroBg').style.backgroundImage = `url('${url(W.coverPhoto)}')`;
+  const heroSrc = (W.coverPhotoMobile && matchMedia('(max-aspect-ratio: 1/1)').matches) ? W.coverPhotoMobile : W.coverPhoto;
+  $('#heroBg').style.backgroundImage = `url('${url(heroSrc)}')`;
   // Ảnh nền phía dưới chỉ tải khi khách cuộn gần tới (tiết kiệm 4G)
   const lazyBg = [['#quoteBand', W.quotePhoto || W.coverPhoto], ['#footerBg', W.footerPhoto || W.coverPhoto]];
   const bgIo = new IntersectionObserver(es => es.forEach(en => {

@@ -123,7 +123,7 @@ a{color:inherit}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:600px;display:grid;place-items:center;overflow:hidden;color:#fff;text-align:center}
-.hero-bg{position:absolute;inset:-5%;background-size:cover;background-position:center 58%;transform:scale(1.15);animation:kenburns 24s ease-in-out infinite alternate}
+.hero-bg{position:absolute;inset:-5%;background-size:cover;background-position:center 30%;transform:scale(1.15);animation:kenburns 24s ease-in-out infinite alternate}
 @keyframes kenburns{to{transform:scale(1.02) translate(-1.5%,1%)}}
 .hero-overlay{position:absolute;inset:0;background:
   radial-gradient(ellipse at center,rgba(40,5,15,.25),rgba(40,5,15,.75) 80%),
