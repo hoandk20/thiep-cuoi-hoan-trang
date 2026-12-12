@@ -162,8 +162,8 @@ body:not(.locked) .hs-photo{animation:photoRise 1.6s cubic-bezier(.2,.8,.2,1) .3
 /* ---------- Sections ---------- */
 .section{padding:110px 16px;text-align:center;position:relative;overflow-x:clip}
 .section-title{font-family:var(--script);font-weight:400;font-size:clamp(2.8rem,9vw,4.4rem);color:var(--wine);margin-bottom:56px;line-height:1.2}
-.section-title::after{content:"";display:block;width:min(240px,64vw);height:40px;margin:4px auto 0;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40'%3E%3Cg fill='none' stroke='%23d4a548' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M106 20H8M134 20H232M80 20c-8-14-30-16-34-4c-3 9 8 13 13 6M160 20c8-14 30-16 34-4c3 9-8 13-13 6M80 20c-8 14-30 16-34 4M160 20c8 14 30 16 34 4'/%3E%3C/g%3E%3Cpath d='M120 8l8 12-8 12-8-12z' fill='%23d4a548'/%3E%3C/svg%3E") center/contain no-repeat}
+.section-title::after{content:"";display:block;width:min(240px,64vw);height:40px;margin:4px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40' color='%239b2333'%3E%3Cg fill='none' stroke='currentColor' stroke-width='1.3' stroke-linejoin='miter'%3E %3Cpath d='M34 17H97V23H34ZM143 17H206V23H143Z'/%3E %3Cpath d='M16 13H30V27H16ZM20 17H26V23H20ZM210 13H224V27H210ZM214 17H220V23H214Z'/%3E %3Cpath d='M97 20H106M134 20H143'/%3E %3Cpath d='M120 5L135 20L120 35L105 20ZM120 11L129 20L120 29L111 20Z'/%3E %3Cpath d='M40 17V23M200 17V23'/%3E %3C/g%3E %3Cpath d='M120 17L123 20L120 23L117 20Z' fill='currentColor'/%3E%3C/svg%3E") center/contain no-repeat}
+.section-title.light::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40' color='%23f2d58a'%3E%3Cg fill='none' stroke='currentColor' stroke-width='1.3' stroke-linejoin='miter'%3E %3Cpath d='M34 17H97V23H34ZM143 17H206V23H143Z'/%3E %3Cpath d='M16 13H30V27H16ZM20 17H26V23H20ZM210 13H224V27H210ZM214 17H220V23H214Z'/%3E %3Cpath d='M97 20H106M134 20H143'/%3E %3Cpath d='M120 5L135 20L120 35L105 20ZM120 11L129 20L120 29L111 20Z'/%3E %3Cpath d='M40 17V23M200 17V23'/%3E %3C/g%3E %3Cpath d='M120 17L123 20L120 23L117 20Z' fill='currentColor'/%3E%3C/svg%3E")}
 .section-title.light{color:var(--gold-light)}
 .sub{color:var(--muted);margin:-30px auto 36px;max-width:520px}
 .kicker{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:1.15rem}
@@ -574,3 +574,7 @@ body:has(#opening:not(.kiss):not(.open):not(.gone)) #fx{opacity:0}
 /* tên khách trong lá thư: bỏ highlight, phóng to – thu nhỏ nhẹ nhàng */
 .letter-paper .guest-mark,.letter-paper .lt-to .guest-mark{background:none;padding:0 .08em;display:inline-block;text-indent:0;transform-origin:50% 60%;animation:guestPulse 2.2s ease-in-out infinite}
 @keyframes guestPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+
+/* hoa văn trang trí theo phong cách giấy cắt (đỏ son trên nền kem, vàng nhạt trên nền tối) */
+.flourish,.corner{color:#9b2333}
+.quote-band .flourish,.footer .flourish{color:#f2d58a}
