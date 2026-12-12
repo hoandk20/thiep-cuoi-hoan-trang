@@ -26,6 +26,7 @@
   $('#guestName').textContent = guest;
   $('#heroGuest').textContent = guest;
   $('#letterGuest').textContent = guest;
+  $('#letterGuest2').textContent = guestParam || 'bạn';
   if (guestParam) document.title = `Thiệp mời gửi ${guestParam} · ${W.groom.shortName} & ${W.bride.shortName}`;
 
   /* ---- Two wedding days ---- */
