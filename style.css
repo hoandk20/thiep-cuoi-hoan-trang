@@ -670,3 +670,8 @@ html.pop-open,html.pop-open body{overflow:hidden}
 body.pop-lock{position:fixed;left:0;right:0;width:100%}
 .letter-pop{overscroll-behavior:contain;touch-action:none}
 .letter-pop .letter-paper{touch-action:pan-y}
+/* số 6 năm bên nhau: nổi bật như được tô bút dạ */
+.letter-paper .lt-six{display:inline-block;text-indent:0;font-size:1.45em;line-height:1;color:#c8102e;font-style:italic;padding:0 .12em;margin:0 .06em;
+  background:linear-gradient(transparent 55%,rgba(233,196,106,.65) 55%,rgba(233,196,106,.65) 88%,transparent 88%);
+  animation:sixPop 2.4s ease-in-out infinite;transform-origin:50% 70%}
+@keyframes sixPop{0%,70%,100%{transform:none}80%{transform:scale(1.18) rotate(-6deg)}90%{transform:scale(1.05)}}
