@@ -366,15 +366,22 @@
   }
   /* ---- Lá thư mời dạng popup ---- */
   const pop = $('#letter');
+  let lockY = 0;
+  function lockScroll(on) {                 // khóa cuộn: iPhone bỏ qua overflow:hidden nên cố định body tại chỗ
+    const b = document.body, h = document.documentElement;
+    if (on) { lockY = scrollY; h.classList.add('pop-open'); b.classList.add('pop-lock'); b.style.top = -lockY + 'px'; }
+    else { h.classList.remove('pop-open'); b.classList.remove('pop-lock'); b.style.top = '';
+      const sb = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; scrollTo(0, lockY); h.style.scrollBehavior = sb; }
+  }
   function showLetter() {
     if (!pop || !pop.hidden) return;
-    pop.hidden = false;
+    pop.hidden = false; lockScroll(true);
     requestAnimationFrame(() => requestAnimationFrame(() => pop.classList.add('show')));
   }
   function hideLetter() {
     if (!pop || pop.hidden || pop.classList.contains('closing')) return;
     pop.classList.add('closing'); pop.classList.remove('show');
-    document.body.classList.remove('pop-open');
+    lockScroll(false);
     setTimeout(() => { pop.hidden = true; pop.classList.remove('closing'); }, 650);
   }
   if (pop) {
