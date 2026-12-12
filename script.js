@@ -94,7 +94,7 @@
             <text x="0" y="4" text-anchor="middle" font-size="12.5" font-weight="600" fill="#7a1c30" font-family="Be Vietnam Pro,sans-serif">${label}</text></g>
         </g>
       </svg>
-      <span class="map-chip">🗺️ Chạm để mở bản đồ</span></a>`;
+      <span class="map-chip">🗺️ Mở bản đồ</span></a>`;
   }
 
   /* ---- Sự kiện: mỗi địa điểm 1 ô, lịch cả 2 ngày + 1 bản đồ ---- */
@@ -112,7 +112,7 @@
         </li>`).join('')}
       </ul>
       ${miniMap(v)}
-      <a class="btn-gold" href="${esc(v.map)}" target="_blank" rel="noopener">📍 Chỉ đường đến ${esc(v.name)}</a>
+      <a class="btn-gold" href="${esc(v.map)}" target="_blank" rel="noopener">📍 Chỉ đường</a>
     </article>`).join('')}</div>`;
 
   /* ---- Album + lightbox ---- */
