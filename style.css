@@ -529,15 +529,17 @@ body:has(#opening:not(.kiss):not(.open):not(.gone)) #fx{opacity:0}
 #opening .gate-card.env2:hover{transform:translateY(-4px)}
 .env2 .corner{width:46px;height:46px}
 .env2 .corner.tl{top:14px;left:14px}.env2 .corner.tr{top:14px;right:14px}.env2 .corner.bl{bottom:14px;left:14px}.env2 .corner.br{bottom:14px;right:14px}
-.e2-open{display:block;width:96px;height:96px;margin:4px auto 0;cursor:pointer}
-.e2-seal{display:block;width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(122,82,20,.35));animation:e2beat 2.4s ease-in-out infinite}
-.env2:hover .e2-seal{filter:drop-shadow(0 0 16px rgba(247,227,168,.9)) drop-shadow(0 6px 10px rgba(122,82,20,.35))}
-@keyframes e2beat{0%,100%{transform:scale(1)}12%{transform:scale(1.07)}24%{transform:scale(1)}36%{transform:scale(1.04)}}
-.e2-label{margin:0;font-family:var(--sans);font-weight:500;text-transform:uppercase;letter-spacing:.4em;padding-left:.4em;font-size:.72rem;color:var(--gold-deep,#9c7424)}
-.e2-guest{margin:4px 0 0;font-family:var(--script);font-size:clamp(2.6rem,11vw,3.3rem);line-height:1.15;color:var(--wine);overflow-wrap:anywhere}
-.e2-flourish{display:block;width:170px;height:30px;margin:10px auto 8px}
-.e2-date{margin:0;font-family:var(--serif);letter-spacing:.25em;font-size:1.05rem;color:var(--wine)}
-.e2-invite{margin:10px 0 24px;font-family:var(--sans);text-transform:uppercase;letter-spacing:.3em;padding-left:.3em;font-size:.68rem;color:var(--muted)}
+.e2-open{position:relative;display:block;width:96px;height:96px;margin:6px auto 0;cursor:pointer;animation:e2beat 2.4s ease-in-out infinite}
+.e2-open::before{content:"";position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,rgba(240,205,120,.45) 0,rgba(240,205,120,.18) 40%,rgba(240,205,120,0) 68%);animation:e2glow 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes e2glow{0%,100%{opacity:.55}50%{opacity:1}}
+.env2:hover .e2-open::before{opacity:1;inset:-30px}
+.e2-seal{position:relative;display:block;width:100%;height:100%;overflow:visible}
+@keyframes e2beat{0%,100%{transform:scale(1)}12%{transform:scale(1.05)}24%{transform:scale(1)}36%{transform:scale(1.03)}}
+.e2-label{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1rem;letter-spacing:.06em;color:#8a5a5e}
+.e2-guest{margin:0;font-family:var(--script);font-weight:400;font-size:clamp(2.5rem,10.5vw,3.1rem);line-height:1.2;color:var(--wine);overflow-wrap:anywhere}
+.e2-flourish{display:block;width:150px;height:26px;margin:8px auto 10px;opacity:.85}
+.e2-date{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:.18em;padding-left:.18em;font-size:.95rem;color:var(--gold-deep,#9c7424)}
+.e2-invite{margin:12px 0 22px;font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.32em;padding-left:.32em;font-size:.62rem;color:#8a7470}
 .e2-btn{padding:13px 40px}
 
 /* ---------- Hoạt cảnh mở thiệp: phong cách giấy cắt truyền thống ---------- */
