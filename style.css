@@ -445,3 +445,11 @@ body.lb-open{overflow:hidden}
 #opening.letter .letter-wrap{opacity:1;pointer-events:auto}
 #opening.letter .letter-paper{transform:none;transition-delay:.45s}
 #opening.kiss .letter-wrap{opacity:0;transition:opacity .6s}
+
+/* tên khách mời (param ?to=) luôn được làm nổi bật */
+.guest-hl{background:linear-gradient(100deg,#d4a548,#fff1c4 35%,#e9c46a 50%,#fff6d8 65%,#d4a548);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite;
+  filter:drop-shadow(0 0 10px rgba(247,227,168,.45)) drop-shadow(0 2px 6px rgba(0,0,0,.35));padding:0 .15em}
+.letter-paper .guest-mark{color:#9b1b36;font-weight:700;padding:0 .12em;border-radius:3px;
+  background:linear-gradient(transparent 58%,rgba(233,196,106,.55) 58%,rgba(233,196,106,.55) 92%,transparent 92%)}
+.letter-paper .lt-to .guest-mark{font-weight:400;background:linear-gradient(transparent 62%,rgba(233,196,106,.5) 62%,rgba(233,196,106,.5) 88%,transparent 88%)}
