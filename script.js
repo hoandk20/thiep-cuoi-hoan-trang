@@ -116,15 +116,51 @@
     </article>`).join('')}</div>`;
 
   /* ---- Album + lightbox ---- */
-  $('#masonry').innerHTML = W.album.map((src, i) =>
-    `<figure class="reveal" data-i="${i}"><img loading="lazy" src="${esc(url(src))}" alt="Ảnh cưới ${i + 1}"></figure>`).join('');
+  // Album dạng trình chiếu: ảnh giữa to, hai bên nhỏ dần phía sau, tự động trượt
+  const cf = $('#cflow'), cfDots = $('#cfDots'), N = W.album.length;
+  cf.innerHTML = W.album.map((src, i) =>
+    `<figure data-i="${i}"><img loading="${i < 3 || i > N - 3 ? 'eager' : 'lazy'}" src="${esc(url(src))}" alt="Ảnh cưới ${i + 1}" draggable="false"></figure>`).join('');
+  cfDots.innerHTML = W.album.map((_, i) => `<button type="button" aria-label="Ảnh ${i + 1}" data-i="${i}"></button>`).join('');
+  const cfFigs = $$('figure', cf), cfBtns = $$('button', cfDots);
+  let cfCur = 0;
+  function cfRender() {
+    cfFigs.forEach((f, i) => {
+      let d = i - cfCur; if (d > N / 2) d -= N; if (d < -N / 2) d += N;
+      const a = Math.abs(d);
+      f.style.transform = `translateX(calc(-50% + ${d * 58}%)) scale(${Math.max(.5, 1 - a * .2)})`;
+      f.style.zIndex = 20 - a;
+      f.style.opacity = a > 2 ? 0 : 1 - a * .18;
+      f.style.filter = a ? `brightness(${1 - a * .08}) saturate(${1 - a * .25})` : 'none';
+      f.classList.toggle('on', !a);
+      f.style.pointerEvents = a > 2 ? 'none' : '';
+    });
+    cfBtns.forEach((b, i) => b.classList.toggle('on', i === cfCur));
+  }
+  const cfGo = i => { cfCur = (i + N) % N; cfRender(); };
+  let cfHold = 0, cfVisible = false;
+  const cfPause = () => (cfHold = Date.now() + 7000);
+  setInterval(() => { if (cfVisible && lb.hidden && Date.now() > cfHold && !document.hidden) cfGo(cfCur + 1); }, 3200);
+  new IntersectionObserver(es => (cfVisible = es[0].isIntersecting), { threshold: .3 }).observe(cf);
+  cf.addEventListener('click', e => {
+    const f = e.target.closest('figure'); if (!f || cfMoved) return;
+    const i = +f.dataset.i; cfPause();
+    if (i === cfCur) openLb(i); else cfGo(i);
+  });
+  cfDots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cfPause(); cfGo(+b.dataset.i); } });
+  // vuốt trái/phải
+  let cfX = 0, cfY = 0, cfMoved = false;
+  cf.addEventListener('touchstart', e => { cfX = e.touches[0].clientX; cfY = e.touches[0].clientY; cfMoved = false; }, { passive: true });
+  cf.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - cfX, dy = e.changedTouches[0].clientY - cfY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { cfMoved = true; cfPause(); cfGo(cfCur + (dx < 0 ? 1 : -1)); setTimeout(() => (cfMoved = false), 350); }
+  });
+  cfRender();
   const lb = $('#lightbox'), lbImg = $('img', lb);
   let cur = 0;
   const lbCount = $('.lb-count', lb);
   const show = i => { cur = (i + W.album.length) % W.album.length; lbImg.src = url(W.album[cur]); lbCount.textContent = `${cur + 1} / ${W.album.length}`; };
   const openLb = i => { show(i); lb.hidden = false; document.body.classList.add('lb-open'); };
-  const closeLb = () => { lb.hidden = true; document.body.classList.remove('lb-open'); };
-  $('#masonry').addEventListener('click', e => { const f = e.target.closest('figure'); if (!f) return; openLb(+f.dataset.i); });
+  const closeLb = () => { lb.hidden = true; document.body.classList.remove('lb-open'); cfGo(cur); cfPause(); };
   $('.lb-close', lb).onclick = closeLb;
   $('.lb-prev', lb).onclick = () => show(cur - 1);
   $('.lb-next', lb).onclick = () => show(cur + 1);
