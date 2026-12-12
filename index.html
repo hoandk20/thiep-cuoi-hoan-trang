@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=92">
-  <link rel="stylesheet" href="ring.css?v=7">
+  <link rel="stylesheet" href="style.css?v=94">
+  <link rel="stylesheet" href="ring.css?v=9">
 </head>
 <body class="locked">
 
@@ -283,9 +283,10 @@
   <button id="musicBtn" class="music-btn" aria-label="Bật/tắt nhạc"><span class="disc">♫</span></button>
   <audio id="bgm" loop preload="none"></audio>
 
-  <!-- ====== LÁ THƯ GỬI KHÁCH MỜI (đầu trang) ====== -->
-  <section class="letter-wrap" id="letter">
-    <article class="letter-paper reveal">
+  <!-- ====== LÁ THƯ GỬI KHÁCH MỜI (popup sau phần mở thiệp) ====== -->
+  <div class="letter-pop" id="letter" role="dialog" aria-modal="true" aria-label="Thư mời" hidden>
+    <article class="letter-paper">
+      <button class="lt-close" type="button" aria-label="Đóng thư">✕</button>
       <span class="lt-stamp">囍</span>
       <p class="lt-to">Kính gửi <b class="guest-mark" id="letterGuest">Bạn</b>,</p>
       <p>Với tất cả niềm vui và hạnh phúc, chúng tôi xin được báo tin: chúng tôi sắp chính thức về chung một nhà.</p>
@@ -294,7 +295,7 @@
       <p class="lt-sign-pre">Thương mến,</p>
       <p class="lt-sign">Đình Hoàn &amp; Thu Trang</p>
     </article>
-  </section>
+  </div>
 
   <!-- ====== HERO ====== -->
   <header class="hero" id="top">
@@ -581,7 +582,7 @@
   <div id="toast" class="toast"></div>
 
   <script src="config.js?v=71"></script>
-  <script src="script.js?v=80"></script>
-  <script src="ring.js?v=12"></script>
+  <script src="script.js?v=82"></script>
+  <script src="ring.js?v=14"></script>
 </body>
 </html>

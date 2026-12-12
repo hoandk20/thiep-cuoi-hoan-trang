@@ -650,3 +650,18 @@ body:has(#opening:not(.kiss):not(.open):not(.gone)) #fx{opacity:0}
 @media (prefers-reduced-motion:reduce){
   .float-hearts,.hs-seal,.hs-amp,.btn-outline.reveal.in,.footer .huge,.tl-item.reveal.in .tl-dot{animation:none!important}
 }
+
+/* ---------- Lá thư mời dạng popup ---------- */
+.letter-pop{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:28px 16px;overflow-y:auto;
+  background:rgba(40,8,16,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .5s ease}
+.letter-pop[hidden]{display:none}
+.letter-pop.show{opacity:1}
+.letter-pop .letter-paper{margin:auto;opacity:0;transform:translateY(40px) scale(.9) rotate(-2deg);transition:transform .7s cubic-bezier(.2,1.2,.3,1),opacity .5s ease}
+.letter-pop.show .letter-paper{opacity:1;transform:none}
+.lt-close{position:absolute;top:14px;right:14px;z-index:2;width:32px;height:32px;border-radius:50%;border:1px solid rgba(160,110,60,.45);
+  background:#fbf3e2;color:#7a1c30;font-size:.9rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lt-close:hover{background:#f3e3c4}
+body.pop-open{overflow:hidden}
+.letter-paper .guest-mark,.letter-paper .lt-to .guest-mark{margin:0 .18em}
+.letter-paper .lt-to .guest-mark{margin:0 .04em 0 .18em}
+.lt-close:focus:not(:focus-visible){outline:none}

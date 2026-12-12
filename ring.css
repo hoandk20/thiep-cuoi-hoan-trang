@@ -22,56 +22,17 @@
 .cal-note{margin-top:14px;font-family:'Playfair Display',serif;font-size:.95rem;color:#5a4a42}
 .cal-note b{color:#7a1c30;font-size:1.15em}
 .cal-note2{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:#a8792a;line-height:1.1;margin-top:2px}
-/* vành vàng ôm các ngày cưới */
-.cal-band{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:2}
-.cal-band path{fill:none;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round}
-.cal-band .bd{stroke:url(#bandGold);stroke-width:4.5}
-.cal-band .bd-glow{stroke:rgba(247,227,168,.55);stroke-width:11;filter:blur(3px)}
-.cal-band .bd-shine{stroke:#fff;stroke-width:1.4;opacity:.7}
-.band-done .cal-band .bd-shine{stroke-dasharray:.1 .9;animation:bandSweep 2.4s linear infinite}
-@keyframes bandSweep{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .cal-mk span{transition:color .6s,text-shadow .6s}
 .cal-d:not(.cal-mk){transition:opacity 1s}
-.band-done .cal-d:not(.cal-mk){opacity:.4}
-.band-done .cal-mk span{font-weight:700;transform:scale(1.12);display:inline-block}
-.band-done .cal-mk span{background:linear-gradient(110deg,#7a4a0e,#b8862f 40%,#f3d88c 50%,#b8862f 60%,#7a4a0e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
-  background-size:200% 100%;animation:goldText 3s linear infinite}
-@keyframes goldText{to{background-position:-200% 0}}
-.band-done .cal-mk::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(247,227,168,.6),rgba(247,227,168,0) 70%);animation:calGlow 2.4s ease-in-out infinite}
-@keyframes calGlow{50%{transform:scale(1.15);opacity:.6}}
-.cal-note{margin-top:10px;font-size:.85rem;color:#8a7470;font-style:italic}
 
-/* ---------- Nhẫn bay ---------- */
-.fly-ring{position:fixed;left:0;top:0;width:66px;height:72px;z-index:35;pointer-events:none;opacity:0;transition:opacity .4s;will-change:transform;
-  filter:drop-shadow(0 6px 10px rgba(61,10,22,.35))}
-.fly-ring svg{width:100%;height:100%;display:block}
-.fly-ring .spark{position:absolute;left:50%;top:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.9);animation:ringSpark 1.6s ease-in-out infinite}
-@keyframes ringSpark{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
-@media (max-width:600px){.fly-ring{width:54px;height:59px}}
-/* lấp lánh liên tục: 4 tia sáng thay phiên, quầng sáng sau kim cương, vệt sáng chạy quanh vành */
-.fly-ring .tw path{transform-box:fill-box;transform-origin:center;animation:ringTw 1.6s ease-in-out infinite}
-.fly-ring .tw2 path{animation-delay:-.4s}
-.fly-ring .tw3 path{animation-delay:-.8s}
-.fly-ring .tw4 path{animation-delay:-1.2s}
-@keyframes ringTw{0%,100%{opacity:.25;transform:scale(.45) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
-.fly-ring .halo{transform-box:fill-box;transform-origin:center;animation:ringHalo 1.4s ease-in-out infinite}
-@keyframes ringHalo{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
-.fly-ring .gem{animation:gemShine 1.2s ease-in-out infinite}
-@keyframes gemShine{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35) drop-shadow(0 0 3px #fff)}}
-.fly-ring .sweep{stroke-dasharray:.12 .88;animation:ringSweep 1.8s linear infinite;opacity:.85}
-@keyframes ringSweep{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.fly-ring .spark{display:none}
-.fly-ring{filter:drop-shadow(0 6px 10px rgba(61,10,22,.35)) drop-shadow(0 0 6px rgba(255,246,216,.55))}
-
-/* ---------- 2 trái tim đỏ đánh dấu ngày cưới (thay vành vàng) ---------- */
-.cal-band{display:none}
-.band-done .cal-mk::before{display:none}
-.cal-heart{position:absolute;left:50%;top:50%;width:92%;height:92%;transform:translate(-50%,-50%) scale(0) rotate(-25deg);fill:#c8102e;
-  filter:drop-shadow(0 3px 5px rgba(150,10,30,.35));transition:transform .7s cubic-bezier(.34,1.7,.5,1);z-index:0;overflow:visible}
-.cal-heart path{transform-origin:50% 55%;transform-box:fill-box}
-.cal-mk.on .cal-heart{transform:translate(-50%,-50%) scale(1) rotate(0)}
-.cal-mk.on .cal-heart path{animation:calBeat 1.4s ease-in-out .7s infinite}
-@keyframes calBeat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.12)}28%{transform:scale(.97)}}
-.cal-mk.on span,.band-done .cal-mk.on span{background:none;-webkit-text-fill-color:#fff;color:#fff;animation:none;transform:none;text-shadow:0 1px 2px rgba(90,0,15,.4)}
-.cal-mk.on .cal-lu{color:#ffe2a8;font-size:.36rem;bottom:27%;letter-spacing:0}
-.cal-mk.on span{margin-top:-16px}
+/* ---------- Khoanh 2 ngày cưới bằng nét bút đỏ vẽ tay ---------- */
+.cal-pen{position:absolute;left:-12%;top:-16%;width:124%;height:132%;overflow:visible;pointer-events:none;z-index:2}
+.cal-pen path{fill:none;stroke:#c8102e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.drawn .cal-pen path{animation:penDraw 1s cubic-bezier(.5,.1,.4,1) calc(.3s + var(--i) * 1s) forwards}
+@keyframes penDraw{from{opacity:.9}to{stroke-dashoffset:0;opacity:.9}}
+.cal-mk span{transition:color .6s .3s}
+.drawn .cal-mk span{color:#c8102e}
+.cal-d:not(.cal-mk){transition:opacity 1s 1.8s}
+.drawn .cal-d:not(.cal-mk){opacity:.45}
+@media (prefers-reduced-motion:reduce){.cal-pen path{animation:none!important;stroke-dashoffset:0;opacity:.9}}
