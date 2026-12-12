@@ -346,8 +346,7 @@
   function finish() {                           // mở cổng (tự động hoặc khi bấm "Bỏ qua")
     if (finished) return; finished = true;
     timers.forEach(clearTimeout);
-    op.classList.add('open');
-    fireworks();
+    op.classList.add('open');           // mờ dần thẳng vào trang (bỏ màn cổng đỏ + pháo hoa)
     document.body.classList.remove('locked');
     setTimeout(() => op.classList.add('gone'), 2400);
   }

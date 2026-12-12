@@ -566,3 +566,7 @@ body:has(#opening:not(.kiss):not(.open):not(.gone)) #fx{opacity:0}
 .big-heart{filter:none;stroke-width:2.4}
 .twinkles path{fill:#d4a548}
 .cd3{color:#fbeedb;text-shadow:0 0 18px rgba(0,0,0,.3)}
+
+/* kết thúc hoạt cảnh: mờ dần thẳng vào trang, không mở cổng đỏ / bắn pháo hoa */
+#opening.open{opacity:0;background:transparent;transition:opacity 1s ease,visibility 0s 1s}
+#opening.open .door{display:none}
