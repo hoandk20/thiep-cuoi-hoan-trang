@@ -20,12 +20,12 @@
   lazyBg.forEach(([s, src]) => { const el = $(s); el.dataset.bg = src; bgIo.observe(el); });
 
   /* ---- Tên khách mời từ link: ...?to=Tên khách ---- */
-  const guest = (new URLSearchParams(location.search).get('to') || '').trim().slice(0, 60);
-  if (guest) {
-    $('#guestName').textContent = guest;
-    $('#envGuest').hidden = false;
-    document.title = `Thiệp mời gửi ${guest} · ${W.groom.shortName} & ${W.bride.shortName}`;
-  }
+  // không có ?to=… thì mặc định gửi "Bạn"
+  const guestParam = (new URLSearchParams(location.search).get('to') || '').trim().slice(0, 60);
+  const guest = guestParam || 'Bạn';
+  $('#guestName').textContent = guest;
+  $('#heroGuest').textContent = guest;
+  if (guestParam) document.title = `Thiệp mời gửi ${guestParam} · ${W.groom.shortName} & ${W.bride.shortName}`;
 
   /* ---- Two wedding days ---- */
   $('#days').innerHTML = `
