@@ -58,7 +58,7 @@
       const $ = s => document.querySelector(s);
       const KEY = 'thiep-khach-moi';
       const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-      const linkFor = n => base + '?to=' + encodeURIComponent(n);
+      const linkFor = n => base + '?to=' + encodeURIComponent(n) + '&v=2';   // v=2: link mới để Facebook không dùng bản preview cũ đã lưu
       const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); };
       const copy = txt => (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(
         () => toast('Đã sao chép'),
