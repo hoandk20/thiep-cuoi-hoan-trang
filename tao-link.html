@@ -54,7 +54,7 @@
 
   <script>
     (function () {
-      const base = location.href.replace(/[?#].*$/, '').replace(/tao-link\.html$/, '');
+      const base = new URL('./', location.href).href;   // thư mục chứa trang (đúng cả khi domain riêng bỏ đuôi .html: /tao-link → /)
       const $ = s => document.querySelector(s);
       const KEY = 'thiep-khach-moi';
       const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
