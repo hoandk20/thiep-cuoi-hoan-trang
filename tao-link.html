@@ -88,7 +88,7 @@
       $('#list').addEventListener('click', e => {
         const c = e.target.closest('[data-copy]'), s = e.target.closest('[data-share]');
         if (c) copy(linkFor(render.names[+c.dataset.copy]));
-        if (s) { const n = render.names[+s.dataset.share]; navigator.share({ title: 'Thiệp cưới Đình Hoàn & Thu Trang', text: `Thân gửi ${n}, trân trọng kính mời đến dự lễ cưới của chúng mình 💌`, url: linkFor(n) }).catch(() => {}); }
+        if (s) { const n = render.names[+s.dataset.share]; navigator.share({ title: 'Thiệp cưới Đình Hoàn & Thu Trang', text: `Trân trọng kính mời ${n} đến dự lễ thành hôn của Đình Hoàn & Thu Trang 💌`, url: linkFor(n) }).catch(() => {}); }
       });
       try { const saved = localStorage.getItem(KEY); if (saved) { $('#names').value = saved; make(); } } catch (e) {}
       if (!render.names) render([]);
