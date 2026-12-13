@@ -40,7 +40,7 @@ window.WEDDING = {
     "images/album-01.jpg": "50% 18%", "images/album-02.jpg": "45% 22%", "images/album-03.jpg": "50% 18%",
     "images/album-04.jpg": "50% 20%", "images/album-05.jpg": "65% 25%", "images/album-06.jpg": "50% 20%",
     "images/album-07.jpg": "45% 24%", "images/album-08.jpg": "45% 22%", "images/album-09.jpg": "50% 20%",
-    "images/album-10.jpg": "40% 15%", "images/couple.jpg": "50% 12%", "images/cover.jpg": "45% 15%"
+    "images/album-10.jpg": "40% 15%", "images/album-11.jpg": "45% 58%", "images/couple.jpg": "50% 12%", "images/cover.jpg": "45% 15%"
   },
   quote: "Hai trái tim, một nhịp đập — từ hôm nay, chúng ta là một nhà.",
 
@@ -71,7 +71,7 @@ window.WEDDING = {
   story: [
     { date: "Lần đầu gặp gỡ", title: "Duyên phận bắt đầu", text: "Giữa bao nhiêu người, chúng mình đã tìm thấy nhau — một khởi đầu thật giản dị mà đáng nhớ.", photo: "images/album-07.jpg" },
     { date: "Thương nhau", title: "Những ngày bên nhau", text: "Cùng nhau đi qua bao kỷ niệm, những niềm vui nhỏ bé mỗi ngày khiến tình yêu thêm lớn dần.", photo: "images/album-01.jpg" },
-    { date: "Lời hứa", title: "Em đồng ý", text: "Một lời hỏi, một cái gật đầu — và chúng mình quyết định cùng nhau viết tiếp câu chuyện.", photo: "images/album-06.jpg" },
+    { date: "Lời hứa", title: "Em đồng ý", text: "Một lời hỏi, một cái gật đầu — và chúng mình quyết định cùng nhau viết tiếp câu chuyện.", photo: "images/album-11.jpg" },
     { date: "27 & 28 . 12 . 2026", title: "Về chung một nhà", text: "Ngày chúng mình chính thức nắm tay nhau trước hai họ, hứa hẹn yêu thương trọn đời.", photo: "images/album-04.jpg" }
   ],
 
@@ -82,7 +82,7 @@ window.WEDDING = {
 
   // Album ảnh — thêm bao nhiêu ảnh cũng được, chỉ cần đúng đường dẫn
   album: [
-    "images/album-03.jpg", "images/album-10.jpg", "images/album-04.jpg", "images/album-06.jpg", "images/album-02.jpg",
+    "images/album-03.jpg", "images/album-10.jpg", "images/album-04.jpg", "images/album-11.jpg", "images/album-06.jpg", "images/album-02.jpg",
     "images/album-09.jpg", "images/album-07.jpg", "images/album-05.jpg", "images/album-08.jpg", "images/album-01.jpg"
   ],
 
